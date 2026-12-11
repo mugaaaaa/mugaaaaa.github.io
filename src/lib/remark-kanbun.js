@@ -1,7 +1,4 @@
-const escapeHtml = (value) => value
-  .replaceAll('&', '&amp;')
-  .replaceAll('<', '&lt;')
-  .replaceAll('>', '&gt;');
+import { renderKanbunParagraph } from './kanbun.js';
 
 const transformKanbunCodeBlocks = (node) => {
   if (!node || !Array.isArray(node.children)) {
@@ -10,9 +7,14 @@ const transformKanbunCodeBlocks = (node) => {
 
   node.children = node.children.map((child) => {
     if (child.type === 'code' && child.lang === 'kanbun') {
+      const body = child.value
+        .split(/\n\s*\n/)
+        .filter((paragraph) => paragraph.trim())
+        .map((paragraph) => `<p>${renderKanbunParagraph(paragraph)}</p>`)
+        .join('');
       return {
         type: 'html',
-        value: `<div class="kanbun kanbun-source">\n${escapeHtml(child.value)}\n</div>`,
+        value: `<div class="kanbun kanbun-source">${body}</div>`,
       };
     }
 
