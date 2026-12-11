@@ -20,56 +20,41 @@ import {
   useState,
 } from 'react';
 
-// ---------- Surface profile (1D Snell) ----------
-type SurfaceFn = (u: number) => number;
+// ---------- Bezel profile (measured from macOS Liquid Glass) ----------
+// Measured on macOS 27.3 (SwiftUI `.glassEffect(.regular)`) by phase-shift structured light:
+// the inward displacement depends only on the true distance to the edge, in points, with a
+// fixed shape; only its peak scales with the element's size. It does not depend on the
+// corner radius, and the direction follows the rounded-rect SDF gradient.
 
-const smootherstep = (t: number) => {
-  const x = Math.max(0, Math.min(1, t));
-  return x * x * x * (x * (x * 6 - 15) + 10);
-};
+/** Inward displacement vs depth from the edge, 1px (= 1pt) steps, normalised to 1 at the edge. */
+const BEZEL_SHAPE = [
+  1, 0.803, 0.624, 0.497, 0.403, 0.334, 0.278, 0.231, 0.191, 0.155, 0.124, 0.097, 0.074,
+  0.054, 0.037, 0.021, 0.009, 0.001, -0.005, -0.01, -0.011, -0.01, -0.01, -0.009, -0.007,
+];
+/** Peak inward displacement (px) vs half of min(width, height) (px). Flat beyond the last point. */
+const BEZEL_AMPLITUDE: ReadonlyArray<readonly [number, number]> = [
+  [0, 0], [12, 8.6], [16, 11.3], [20, 14], [28, 20.5], [36, 29.2], [44, 38.9], [56, 49.2], [95, 52.2],
+];
 
-export const surfaces: Record<string, SurfaceFn> = {
-  convexCircle: (u) => Math.sqrt(Math.max(0, 1 - (1 - u) * (1 - u))),
-  convexSquircle: (u) => {
-    const v = 1 - u;
-    return Math.pow(Math.max(0, 1 - v * v * v * v), 1 / 4);
-  },
-  concave: (u) => 1 - Math.sqrt(Math.max(0, 1 - (1 - u) * (1 - u))),
-  lip: (u) => {
-    const conv = Math.sqrt(Math.max(0, 1 - (1 - u) * (1 - u)));
-    const conc = 1 - conv;
-    const m = smootherstep(u);
-    return conv * (1 - m) + conc * m;
-  },
-};
-
-interface BuildProfileOpts {
-  samples?: number;
-  bezelRatio: number;
-  n2?: number;
-  surfaceFn: SurfaceFn;
+function bezelShape(depth: number): number {
+  if (depth <= 0) return 1;
+  const last = BEZEL_SHAPE.length - 1;
+  // Past the table the tiny outward dip fades to zero over 4px.
+  if (depth >= last) return BEZEL_SHAPE[last] * Math.max(0, 1 - (depth - last) / 4);
+  const i = Math.floor(depth);
+  const f = depth - i;
+  return BEZEL_SHAPE[i] * (1 - f) + BEZEL_SHAPE[i + 1] * f;
 }
 
-function buildProfile({ samples = 192, bezelRatio, n2 = 1.5, surfaceFn }: BuildProfileOpts) {
-  const arr = new Float32Array(samples);
-  const eps = 1e-3;
-  for (let i = 0; i < samples; i++) {
-    const t = i / (samples - 1);
-    if (t >= bezelRatio) { arr[i] = 0; continue; }
-    const u = t / bezelRatio;
-    const u0 = Math.max(0, u - eps);
-    const u1 = Math.min(1, u + eps);
-    const dhdu = (surfaceFn(u1) - surfaceFn(u0)) / (u1 - u0 || eps);
-    const slope = dhdu / bezelRatio;
-    const theta1 = Math.atan(slope);
-    const sinT2 = Math.max(-1, Math.min(1, Math.sin(theta1) / n2));
-    const theta2 = Math.asin(sinT2);
-    arr[i] = Math.tan(theta1 - theta2);
+export function bezelAmplitude(halfMin: number): number {
+  for (let i = 1; i < BEZEL_AMPLITUDE.length; i++) {
+    const [h1, a1] = BEZEL_AMPLITUDE[i];
+    if (halfMin <= h1) {
+      const [h0, a0] = BEZEL_AMPLITUDE[i - 1];
+      return a0 + ((a1 - a0) * (halfMin - h0)) / (h1 - h0);
+    }
   }
-  let max = 0;
-  for (const v of arr) if (Math.abs(v) > max) max = Math.abs(v);
-  if (max > 0) for (let i = 0; i < samples; i++) arr[i] /= max;
-  return arr;
+  return BEZEL_AMPLITUDE[BEZEL_AMPLITUDE.length - 1][1];
 }
 
 // ---------- Module-level LRU caches (shared across all instances) ----------
@@ -91,39 +76,27 @@ function cacheSet<V>(cache: Map<string, V>, key: string, value: V) {
   }
 }
 
-const profileCache = new Map<string, Float32Array>();
 const dispMapCache = new Map<string, string>();
 const specMapCache = new Map<string, string>();
 
-function getProfile(surfaceKey: string, bezelRatio: number) {
-  const k = `${surfaceKey}|${bezelRatio.toFixed(3)}`;
-  let p = profileCache.get(k);
-  if (!p) {
-    p = buildProfile({
-      samples: 192,
-      bezelRatio,
-      surfaceFn: surfaces[surfaceKey] || surfaces.convexSquircle,
-    });
-    profileCache.set(k, p);
-  }
-  return { key: k, profile: p };
-}
-
-function generateDispMap(W: number, H: number, R: number, profileKey: string, profile: Float32Array, dpr: number): string {
+/**
+ * Paints a W×H map at device resolution, visiting every pixel with the outward unit normal
+ * and the depth (device px, >0 inside) of an exact rounded-rect SDF. Unlike clamping to an
+ * inner rect, the depth keeps growing past the corner radius, so the bezel width is
+ * independent of `border-radius` (inside small-radius corners the normal splits along the
+ * diagonal, which is what the system glass does too).
+ */
+function paintSdfMap(
+  W: number, H: number, R: number, dpr: number,
+  visit: (data: Uint8ClampedArray, idx: number, nx: number, ny: number, depth: number, aa: number) => void,
+): string {
   // Render at device-pixel resolution so the rounded-corner geometry isn't
   // upscaled (and stair-stepped) when the map paints on a HiDPI display.
   const Wd = Math.max(1, Math.round(W * dpr));
   const Hd = Math.max(1, Math.round(H * dpr));
-  const halfMin = Math.min(Wd, Hd) / 2;
-  const r = Math.max(0.5, Math.min(R * dpr, halfMin));
+  const hx = Wd / 2, hy = Hd / 2;
+  const r = Math.max(0.5, Math.min(R * dpr, hx, hy));
   const aa = AA_WIDTH * dpr;
-  const cacheKey = `m|${Wd}|${Hd}|${r}|${profileKey}`;
-  const cached = cacheGet(dispMapCache, cacheKey);
-  if (cached) return cached;
-
-  const samples = profile.length;
-  const lastIdx = samples - 1;
-  const profMax = profile[0];
 
   const canvas = document.createElement('canvas');
   canvas.width = Wd; canvas.height = Hd;
@@ -132,129 +105,86 @@ function generateDispMap(W: number, H: number, R: number, profileKey: string, pr
   const img = ctx.createImageData(Wd, Hd);
   const data = img.data;
 
-  const innerLeft = r, innerRight = Wd - r;
-  const innerTop = r, innerBottom = Hd - r;
-
   for (let y = 0; y < Hd; y++) {
+    const py = y + 0.5 - hy;
+    const qy = Math.abs(py) - (hy - r);
     for (let x = 0; x < Wd; x++) {
-      const cx = x < innerLeft ? innerLeft : (x > innerRight ? innerRight : x);
-      const cy = y < innerTop ? innerTop : (y > innerBottom ? innerBottom : y);
-      const dx = x - cx;
-      const dy = y - cy;
-      const d = Math.sqrt(dx * dx + dy * dy);
-      const idx = (y * Wd + x) * 4;
-      const dist = r - d;
-
-      if (dist < -aa) {
-        data[idx] = 128; data[idx + 1] = 128; data[idx + 2] = 128; data[idx + 3] = 0;
-        continue;
-      }
-
-      let mag: number;
-      let alpha = 255;
-      if (dist >= 0) {
-        const t = Math.min(1, dist / r);
-        mag = profile[Math.round(t * lastIdx)];
-      } else {
-        const fade = 1 + dist / aa;
-        mag = profMax * fade;
-        alpha = Math.round(255 * fade);
-      }
-
-      let dxN = 0, dyN = 0;
-      if (d > 1e-4) {
-        dxN = -(dx / d) * mag;
-        dyN = -(dy / d) * mag;
-      }
-      data[idx] = Math.max(0, Math.min(255, Math.round(128 + dxN * 127)));
-      data[idx + 1] = Math.max(0, Math.min(255, Math.round(128 + dyN * 127)));
-      data[idx + 2] = 128;
-      data[idx + 3] = alpha;
+      const px = x + 0.5 - hx;
+      const qx = Math.abs(px) - (hx - r);
+      const ox = Math.max(qx, 0), oy = Math.max(qy, 0);
+      const outside = Math.sqrt(ox * ox + oy * oy);
+      const sd = outside + Math.min(Math.max(qx, qy), 0) - r;
+      let nx: number, ny: number;
+      if (qx > 0 && qy > 0) { nx = ox / outside; ny = oy / outside; }
+      else if (qx > qy) { nx = 1; ny = 0; }
+      else { nx = 0; ny = 1; }
+      if (px < 0) nx = -nx;
+      if (py < 0) ny = -ny;
+      visit(data, (y * Wd + x) * 4, nx, ny, -sd, aa);
     }
   }
   ctx.putImageData(img, 0, 0);
-  const url = canvas.toDataURL();
+  return canvas.toDataURL();
+}
+
+function generateDispMap(W: number, H: number, R: number, dpr: number): string {
+  const cacheKey = `m|${W}|${H}|${R}|${dpr}`;
+  const cached = cacheGet(dispMapCache, cacheKey);
+  if (cached) return cached;
+  const url = paintSdfMap(W, H, R, dpr, (data, idx, nx, ny, depth, aa) => {
+    if (depth < -aa) {
+      data[idx] = 128; data[idx + 1] = 128; data[idx + 2] = 128; data[idx + 3] = 0;
+      return;
+    }
+    let mag = 1;
+    let alpha = 255;
+    if (depth >= 0) {
+      mag = bezelShape(depth / dpr);
+    } else {
+      mag = 1 + depth / aa;
+      alpha = Math.round(255 * mag);
+    }
+    // Inward = against the outward normal.
+    data[idx] = Math.max(0, Math.min(255, Math.round(128 - nx * mag * 127)));
+    data[idx + 1] = Math.max(0, Math.min(255, Math.round(128 - ny * mag * 127)));
+    data[idx + 2] = 128;
+    data[idx + 3] = alpha;
+  });
   cacheSet(dispMapCache, cacheKey, url);
   return url;
 }
 
 function generateSpecMap(
   W: number, H: number, R: number,
-  profileKey: string, profile: Float32Array,
   opts: { angleDeg: number; shininess: number; intensity: number },
   dpr: number,
 ): string {
   const { angleDeg, shininess, intensity } = opts;
-  const Wd = Math.max(1, Math.round(W * dpr));
-  const Hd = Math.max(1, Math.round(H * dpr));
-  const halfMin = Math.min(Wd, Hd) / 2;
-  const r = Math.max(0.5, Math.min(R * dpr, halfMin));
-  const aa = AA_WIDTH * dpr;
-  const cacheKey = `s|${Wd}|${Hd}|${r}|${profileKey}|${angleDeg}|${shininess}|${intensity}`;
+  const cacheKey = `s|${W}|${H}|${R}|${dpr}|${angleDeg}|${shininess}|${intensity}`;
   const cached = cacheGet(specMapCache, cacheKey);
   if (cached) return cached;
-
-  const samples = profile.length;
-  const lastIdx = samples - 1;
-  const profMax = Math.abs(profile[0]);
   const angle = (angleDeg * Math.PI) / 180;
   const sx = Math.cos(angle);
   const sy = Math.sin(angle);
-
-  const canvas = document.createElement('canvas');
-  canvas.width = Wd; canvas.height = Hd;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return '';
-  const img = ctx.createImageData(Wd, Hd);
-  const data = img.data;
-
-  const innerLeft = r, innerRight = Wd - r;
-  const innerTop = r, innerBottom = Hd - r;
-
-  for (let y = 0; y < Hd; y++) {
-    for (let x = 0; x < Wd; x++) {
-      const cx = x < innerLeft ? innerLeft : (x > innerRight ? innerRight : x);
-      const cy = y < innerTop ? innerTop : (y > innerBottom ? innerBottom : y);
-      const dx = x - cx;
-      const dy = y - cy;
-      const d = Math.sqrt(dx * dx + dy * dy);
-      const idx = (y * Wd + x) * 4;
-      const dist = r - d;
-      if (dist < -aa) { data[idx + 3] = 0; continue; }
-
-      let mag: number;
-      if (dist >= 0) {
-        const t = Math.min(1, dist / r);
-        mag = Math.abs(profile[Math.round(t * lastIdx)]);
-      } else {
-        const fade = 1 + dist / aa;
-        mag = profMax * fade;
-      }
-      if (mag < 1e-4) { data[idx + 3] = 0; continue; }
-
-      let nxOut = 0, nyOut = 0;
-      if (d > 1e-4) { nxOut = dx / d; nyOut = dy / d; }
-      const dotted = nxOut * sx + nyOut * sy;
-      const phong = Math.pow(Math.max(0, dotted), shininess);
-      const v = mag * phong * intensity;
-      const c = Math.max(0, Math.min(255, Math.round(v * 255)));
-      data[idx] = c; data[idx + 1] = c; data[idx + 2] = c; data[idx + 3] = c;
-    }
-  }
-  ctx.putImageData(img, 0, 0);
-  const url = canvas.toDataURL();
+  const url = paintSdfMap(W, H, R, dpr, (data, idx, nx, ny, depth, aa) => {
+    if (depth < -aa) { data[idx + 3] = 0; return; }
+    const mag = depth >= 0 ? Math.abs(bezelShape(depth / dpr)) : 1 + depth / aa;
+    if (mag < 1e-4) { data[idx + 3] = 0; return; }
+    const phong = Math.pow(Math.max(0, nx * sx + ny * sy), shininess);
+    const c = Math.max(0, Math.min(255, Math.round(mag * phong * intensity * 255)));
+    data[idx] = c; data[idx + 1] = c; data[idx + 2] = c; data[idx + 3] = c;
+  });
   cacheSet(specMapCache, cacheKey, url);
   return url;
 }
 
 // ---------- Component ----------
 export interface LiquidGlassProps extends Omit<HTMLAttributes<HTMLDivElement>, 'style'> {
-  /** Bezel cross-section shape. Default 'convexSquircle'. */
-  surface?: keyof typeof surfaces;
-  /** Where bezel meets center plateau. Range 0.30–0.95. Default 0.7. */
-  bezelRatio?: number;
-  /** Max edge displacement in pixels. Range 0–40. Default 14. */
-  distort?: number;
+  /**
+   * Multiplier on the measured macOS refraction strength, whose edge displacement grows with
+   * the element's size (about 20px for a 56px-tall pill, 52px from ~190px up). Default 1.
+   */
+  refraction?: number;
   /** Chromatic aberration strength. Range 0–1. Default 0 (single-pass). */
   chroma?: number;
   /** Hex color for tint overlay. Default '#ffffff'. */
@@ -279,9 +209,7 @@ export interface LiquidGlassProps extends Omit<HTMLAttributes<HTMLDivElement>, '
 
 export const LiquidGlass = forwardRef<HTMLDivElement, LiquidGlassProps>(function LiquidGlass(
   {
-    surface = 'convexSquircle',
-    bezelRatio = 0.7,
-    distort = 14,
+    refraction = 1,
     chroma = 0,
     tintColor = '#ffffff',
     tintAlpha = 0,
@@ -340,14 +268,13 @@ export const LiquidGlass = forwardRef<HTMLDivElement, LiquidGlassProps>(function
 
   const { mapUrl, specUrl } = useMemo(() => {
     if (!size.W || !size.H) return { mapUrl: '', specUrl: '' };
-    const { key: profileKey, profile } = getProfile(surface as string, bezelRatio);
     return {
-      mapUrl: generateDispMap(size.W, size.H, size.R, profileKey, profile, dpr),
-      specUrl: generateSpecMap(size.W, size.H, size.R, profileKey, profile, {
+      mapUrl: generateDispMap(size.W, size.H, size.R, dpr),
+      specUrl: generateSpecMap(size.W, size.H, size.R, {
         angleDeg: lightAngle, shininess: 6, intensity: specular,
       }, dpr),
     };
-  }, [size.W, size.H, size.R, surface, bezelRatio, lightAngle, specular, dpr]);
+  }, [size.W, size.H, size.R, lightAngle, specular, dpr]);
 
   // Gate the SVG refraction behind the maps being *decoded*, not just generated.
   // Until then the backdrop-filter omits url(#…) and falls back to clean frosted
@@ -377,7 +304,8 @@ export const LiquidGlass = forwardRef<HTMLDivElement, LiquidGlassProps>(function
   }, [mapUrl, specUrl]);
 
   const useSplit = chroma > 0;
-  const baseScale = distort * 2.0;
+  // feDisplacementMap moves by scale × (channel − 0.5), so a full-scale channel moves by scale / 2.
+  const baseScale = 2 * bezelAmplitude(Math.min(size.W, size.H) / 2) * refraction;
   const spread = useSplit ? baseScale * chroma * 0.15 : 0;
 
   // color-mix keeps this working for both hex literals and CSS vars (var(--glass-tint)).
