@@ -12,11 +12,9 @@ lang: zh_CN
 > 
 > 随机过程这门课在机器学习中有很多应用，于是我最近想捡回这部分知识并与其他课程串联
 
-## 第 1 页
+# 随机过程回顾
 
-**随机过程回顾**
-
-**一、**
+## 一、
 
 **相关函数：** $R_X(t, s) = \mathbb{E}[X(t)X(s)] \quad \forall t, s$
 
@@ -54,17 +52,14 @@ $$F_{t_1, \dots, t_n}(x_1, \dots, x_n) = F_{t_1+D, \dots, t_n+D}(x_1, \dots, x_n
 > $Z \sim N(0, 1)$，进而收敛于 $\Phi(x)$。
 > 下略，用 Pólya 推到一致收敛
 
----
 
-## 第 2 页
-
-> *右上角注：* $P \leftarrow$ 转移概率矩阵，$p_{ij}$ 一步转移概率
-
-**二、离散时间 Markov 链**
+## 二、离散时间 Markov 链
 
 **1. 定义**
 
 $n$ 步转移概率：$p_{ij}(k, k+n) = P(X_{k+n} = j \mid X_k = i)$
+
+>  $P \leftarrow$ 转移概率矩阵，$p_{ij}$ 一步转移概率
 
 齐次 Markov 链：$n$ 步转移概率不依赖时间
 
@@ -89,9 +84,6 @@ $d_i = 1 \to i$ 为 **非周期态**；$d_i > 1 \to i$ 为 **周期态**；$i \l
 
 首达时间：$\tau_i = \inf\{n \ge 1 : X_n = i\}$，$\tau_i = \infty \text{ if } \{n \ge 1 : X_n = i\} = \varnothing$。
 
----
-
-## 第 3 页
 
 > $\sum_{m=0}^{k} \binom{k}{m}\binom{k}{k-m} = \binom{2k}{k}$
 > Stirling：$n! \sim \sqrt{2\pi n}\left(\frac{n}{e}\right)^n, \ n \to \infty$
@@ -134,12 +126,6 @@ $d_i = 1 \to i$ 为 **非周期态**；$d_i > 1 \to i$ 为 **周期态**；$i \l
 
 **非周期正常返：** $\lim_{n \to \infty} p_{ii}^{(n)} = \frac{1}{\mu_i}$，$\lim_{n \to \infty} p_{ij}^{(n)} = \frac{f_{ij}}{\mu_j}$，$f_{ij} = \sum_{n=1}^{\infty} f_{ij}^{(n)}$
 
-**4. Markov 链的常返：**
-
-**零常返：** $\lim_{n \to \infty} p_{ii}^{(n)} = 0$，$\lim_{n \to \infty} p_{ij}^{(n)} = 0 \quad \forall i$
-
-**非周期正常返：** $\lim_{n \to \infty} p_{ii}^{(n)} = \frac{1}{\mu_i}$，$\lim_{n \to \infty} p_{ij}^{(n)} = \frac{f_{ij}}{\mu_j}$，$f_{ij} = \sum_{n=1}^{\infty} f_{ij}^{(n)}$
-
 **周期为 $d_i$ 的正常返：** $\lim_{n \to \infty} p_{ii}^{(n d_i)} = \frac{d_i}{\mu_i}$
 
 **5. 极限行为，平稳分布**
@@ -148,13 +134,9 @@ $d_i = 1 \to i$ 为 **非周期态**；$d_i > 1 \to i$ 为 **周期态**；$i \l
 
 **平稳分布：** 满足平衡方程 $\vec{\pi} = \vec{\pi}P$ 的 $\vec{\pi}$（*注：右乘，与一般线性方程习惯不同*）
 
-Google PageRank.
+> Google PageRank.
 
----
-
-## 第 5 页
-
-**三、Poisson 过程**
+## 三、Poisson 过程
 **1、基本概念**
 **计数过程：**
 1. $N(t) \in \mathbb{Z}^+$
