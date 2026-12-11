@@ -17,24 +17,24 @@ const t = getTranslations(locale);
 const currentPath = `${Astro.url.pathname}${Astro.url.search}`;
 const allPosts = sortPosts(await getCollection('posts', ({ data }) => !data.draft));
 const searchItems = toSearchItems(allPosts, locale);
-const { Content, headings } = await render(post);
+const { Content, headings, remarkPluginFrontmatter } = await render(post);
 const isVerticalLayout = post.data.layout === 'vertical';
 const fallbackHeroImage = await getImage({ src: heroSource, width: 1920, format: 'webp', quality: 78 });
 const heroImage = post.data.image || fallbackHeroImage.src;
+const headingLabels = remarkPluginFrontmatter.articleHeadingLabels as string[] | undefined;
 const sectionHeadings = headings
-  .map((heading) => ({
+  .map((heading, index) => ({
     id: heading.slug,
-    label: heading.text,
+    label: headingLabels?.[index] ?? heading.text,
     depth: heading.depth,
-  }));
+  }))
+  .filter(({ id, label }) => id && label);
 const progressSections = [
   { id: 'article-top', label: t.postDetail.intro },
   { id: 'article-body', label: t.postDetail.article },
   ...sectionHeadings,
 ];
 const articleGlassTintAlpha = 0.7;
-const copyCodeLabel = t.postDetail.copyCode;
-const copiedCodeLabel = t.postDetail.copiedCode;
 ---
 
 <!doctype html>
@@ -116,6 +116,8 @@ const copiedCodeLabel = t.postDetail.copiedCode;
             </div>
             <div
               class:list={['prose-content', isVerticalLayout && 'prose-content-vertical-page']}
+              data-copy-code-label={t.postDetail.copyCode}
+              data-copied-code-label={t.postDetail.copiedCode}
               data-diagram-error-label={t.postDetail.diagramError}
             >
               <Content />
@@ -124,118 +126,20 @@ const copiedCodeLabel = t.postDetail.copiedCode;
         </div>
       </main>
     </div>
-    <script define:vars={{ copyCodeLabel, copiedCodeLabel }}>
-      const copyText = async (text) => {
-        if (navigator.clipboard?.writeText) {
-          await navigator.clipboard.writeText(text);
-          return;
-        }
-
-        const textarea = document.createElement('textarea');
-        textarea.value = text;
-        textarea.setAttribute('readonly', '');
-        textarea.style.position = 'fixed';
-        textarea.style.left = '-9999px';
-        document.body.append(textarea);
-        textarea.select();
-        document.execCommand('copy');
-        textarea.remove();
-      };
-
-      const enhanceCodeBlocks = () => {
-        document.querySelectorAll('.prose-content pre').forEach((pre) => {
-          if (pre.querySelector('.copy-code-button')) {
-            return;
-          }
-
-          const code = pre.querySelector('code');
-          if (!code) {
-            return;
-          }
-
-          if (pre.closest('[data-diagram]')) {
-            return;
-          }
-
-          const button = document.createElement('button');
-          button.type = 'button';
-          button.className = 'copy-code-button';
-          button.textContent = copyCodeLabel;
-          button.setAttribute('aria-label', copyCodeLabel);
-
-          button.addEventListener('click', async () => {
-            await copyText(code.textContent ?? '');
-            button.textContent = copiedCodeLabel;
-            button.dataset.copied = 'true';
-
-            window.setTimeout(() => {
-              button.textContent = copyCodeLabel;
-              delete button.dataset.copied;
-            }, 1200);
-          });
-
-          pre.append(button);
-        });
-      };
-
-      const isEditableTarget = (target) => {
-        if (!(target instanceof HTMLElement)) return false;
-        return target.isContentEditable || ['INPUT', 'SELECT', 'TEXTAREA'].includes(target.tagName);
-      };
-
-      const handleVerticalKeyboardScroll = (event) => {
-        if (
-          event.defaultPrevented
-          || event.altKey
-          || event.ctrlKey
-          || event.metaKey
-          || event.shiftKey
-          || isEditableTarget(event.target)
-        ) {
-          return;
-        }
-
-        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') {
-          return;
-        }
-
-        const container = document.querySelector('.vertical-page-main');
-        if (!container) {
-          return;
-        }
-
-        event.preventDefault();
-        const step = Math.max(240, Math.round(container.clientWidth * 0.82));
-        const direction = event.key === 'ArrowLeft' ? -1 : 1;
-        container.scrollBy({
-          left: direction * step,
-          behavior: 'smooth',
-        });
-      };
-
-      const enhanceVerticalKeyboardScroll = () => {
-        if (document.documentElement.dataset.verticalKeyboardReady === 'true') {
-          return;
-        }
-
-        document.addEventListener('keydown', handleVerticalKeyboardScroll);
-        document.documentElement.dataset.verticalKeyboardReady = 'true';
-      };
-
-      enhanceCodeBlocks();
-      enhanceVerticalKeyboardScroll();
-      document.addEventListener('astro:page-load', enhanceCodeBlocks);
-      document.addEventListener('astro:page-load', enhanceVerticalKeyboardScroll);
-    </script>
     <script>
       import { enhanceArticleDiagrams } from '../../lib/article-diagrams';
+      import { enhanceArticleCode, handleVerticalKeyboardScroll } from '../../lib/article-interactions';
 
       const enhance = () => {
-        document.querySelectorAll<HTMLElement>('.prose-content').forEach(enhanceArticleDiagrams);
+        document.querySelectorAll<HTMLElement>('.prose-content').forEach((article) => {
+          enhanceArticleCode(article);
+          void enhanceArticleDiagrams(article);
+        });
       };
 
       enhance();
       document.addEventListener('astro:page-load', enhance);
+      document.addEventListener('keydown', handleVerticalKeyboardScroll);
     </script>
   </body>
 </html>
