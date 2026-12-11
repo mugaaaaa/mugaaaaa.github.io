@@ -16,6 +16,9 @@ const createMermaidRenderer = async (): Promise<RenderDiagram> => {
     const { svg, bindFunctions } = await mermaid.render(id, source);
     const template = document.createElement('template');
     template.innerHTML = svg;
+    const diagram = template.content.querySelector('svg');
+    const intrinsicWidth = diagram?.viewBox.baseVal.width;
+    if (intrinsicWidth) diagram.setAttribute('width', String(intrinsicWidth));
     container.append(template.content);
     bindFunctions?.(container);
   };
