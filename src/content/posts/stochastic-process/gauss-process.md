@@ -257,17 +257,17 @@ $$\boldsymbol{\Sigma} = \begin{pmatrix} \frac{5}{3} & -\frac{1}{3} & -\frac{2}{3
 > 设 $Y$ 的协方差矩阵为 $\Sigma'$，则 $\Sigma' = A \Sigma A^T$，我们需要找一个 $A$，使得 $\Sigma' = A \Sigma A^T$ 为正交阵。
 > 先求 $\Sigma$ 特征值：
 > $$|\lambda I - \Sigma| = \begin{vmatrix} \lambda - \frac{5}{3} & \frac{1}{3} & \frac{2}{3} \\ \frac{1}{3} & \lambda - \frac{5}{3} & -\frac{1}{3} \\ \frac{2}{3} & -\frac{1}{3} & \lambda - \frac{5}{3} \end{vmatrix} = 0$$
-
+>
 > 简化简得 $(\lambda - 1)(\lambda - 2)(\lambda - 3) = 0$
 > 故 $\lambda_1 = 1, \lambda_2 = 2, \lambda_3 = 3$
-
+>
 > 代回解得特征向量：
 > $\vec{\nu}_1 = \frac{1}{\sqrt{2}} \begin{pmatrix} 1 \\ 0 \\ 1 \end{pmatrix}$， $\vec{\nu}_2 = \frac{1}{\sqrt{3}} \begin{pmatrix} 1 \\ 1 \\ -1 \end{pmatrix}$， $\vec{\nu}_3 = \frac{1}{\sqrt{6}} \begin{pmatrix} -1 \\ 2 \\ 1 \end{pmatrix}$
-
+>
 > 则 $Q^T \Sigma Q = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 3 \end{pmatrix}$，其中 $Q = \begin{pmatrix} \frac{1}{\sqrt{2}} & \frac{1}{\sqrt{3}} & -\frac{1}{\sqrt{6}} \\ 0 & \frac{1}{\sqrt{3}} & \frac{2}{\sqrt{6}} \\ \frac{1}{\sqrt{2}} & -\frac{1}{\sqrt{3}} & \frac{1}{\sqrt{6}} \end{pmatrix}$
-
+>
 > 取 $A = Q^T = \begin{pmatrix} \frac{1}{\sqrt{2}} & 0 & \frac{1}{\sqrt{2}} \\ \frac{1}{\sqrt{3}} & \frac{1}{\sqrt{3}} & -\frac{1}{\sqrt{3}} \\ -\frac{1}{\sqrt{6}} & \frac{2}{\sqrt{6}} & \frac{1}{\sqrt{6}} \end{pmatrix}$ 即可让
-
+>
 > $\Sigma' = A \Sigma A^T$ 成为对角阵，即 $Y$ 的各各分量独立
 
 
