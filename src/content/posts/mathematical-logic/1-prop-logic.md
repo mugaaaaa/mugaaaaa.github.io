@@ -39,7 +39,9 @@ lang: zh_CN
 ## 3. Normal forms
 
 * conjunctive normal forms:
-  $$L ::= p \mid \neg p \qquad D ::= L \mid L \lor D \qquad C ::= D \mid D \land C$$
+  $$
+  L ::= p \mid \neg p \qquad D ::= L \mid L \lor D \qquad C ::= D \mid D \land C
+  $$
 * dis ....
 * & Satisfiable ... 剩下一堆不写了... 离散学过...
 
@@ -47,17 +49,27 @@ lang: zh_CN
 
 Horn formula:
 
-$$P ::= \bot \mid \top \mid p \qquad A ::= P \mid P \land A$$
+$$
+P ::= \bot \mid \top \mid p \qquad A ::= P \mid P \land A
+$$
 
-$$C ::= A \to P \qquad H ::= C \mid C \land H$$
+$$
+C ::= A \to P \qquad H ::= C \mid C \land H
+$$
 
 至多一个正文字：
 
-$$p_1 \land \dots \land p_n \to q = \neg p_1 \lor \dots \lor \neg p_n \lor q$$
+$$
+p_1 \land \dots \land p_n \to q = \neg p_1 \lor \dots \lor \neg p_n \lor q
+$$
 
-$$(p \land q \land s \to p) \land (q \land r \to p) \land (p \land s \to s)$$
+$$
+(p \land q \land s \to p) \land (q \land r \to p) \land (p \land s \to s)
+$$
 
-$$(p \land q \land s \to \bot) \land (q \land r \to p) \land (\top \to s)$$
+$$
+(p \land q \land s \to \bot) \land (q \land r \to p) \land (\top \to s)
+$$
 
 pseudo code for HORN algorithm:
 
@@ -77,9 +89,13 @@ begin function
 
 **example:**
 
-$$p \land q \land (\neg p \lor \neg q \lor r) \land (\neg r \lor \neg s \lor t) \land (\neg r \lor s) \land (\neg t \lor \neg u)$$
+$$
+p \land q \land (\neg p \lor \neg q \lor r) \land (\neg r \lor \neg s \lor t) \land (\neg r \lor s) \land (\neg t \lor \neg u)
+$$
 
-$$\varphi_1 = (\top \to p) \land (\top \to q) \land (p \land q \to r) \land (r \land s \to t) \land (r \to s) \land (t \land u \to \bot)$$
+$$
+\varphi_1 = (\top \to p) \land (\top \to q) \land (p \land q \to r) \land (r \land s \to t) \land (r \to s) \land (t \land u \to \bot)
+$$
 
 | round | clause | new marked | marked set |
 | :---: | :--- | :---: | :--- |
@@ -99,17 +115,27 @@ if `'⊥'` can be inferred, then return `'un--'`
 
 ### 5.1 linear solvers
 
-$$\varphi ::= p \mid (\neg \varphi) \mid (\varphi \land \varphi)$$
+$$
+\varphi ::= p \mid (\neg \varphi) \mid (\varphi \land \varphi)
+$$
 
-$$T(p) = p \qquad T(\neg \varphi) = \neg T(\varphi)$$
+$$
+T(p) = p \qquad T(\neg \varphi) = \neg T(\varphi)
+$$
 
-$$T(\varphi_1 \land \varphi_2) = T(\varphi_1) \land T(\varphi_2) \qquad T(\varphi_1 \lor \varphi_2) = \neg(\neg T(\varphi_1) \land \neg T(\varphi_2))$$
+$$
+T(\varphi_1 \land \varphi_2) = T(\varphi_1) \land T(\varphi_2) \qquad T(\varphi_1 \lor \varphi_2) = \neg(\neg T(\varphi_1) \land \neg T(\varphi_2))
+$$
 
-$$T(\varphi_1 \to \varphi_2) = \neg(T(\varphi_1) \land \neg T(\varphi_2))$$
+$$
+T(\varphi_1 \to \varphi_2) = \neg(T(\varphi_1) \land \neg T(\varphi_2))
+$$
 
 **example**
 
 1. $\varphi = p \land \neg(q \lor \neg p),\quad T(\varphi) = p \land \neg\neg(\neg q \land \neg\neg p)$
 2. $(p \land q \to r) \to (p \to (q \to r))$.
    consider $\varphi_1 = \neg((p \land q \to r) \to (p \to (q \to r)))$
-   $$T(\varphi_1) = \neg\neg(\neg((p \land q) \land \neg r) \land \neg\neg(p \land \neg\neg(q \land \neg r)))$$
+   $$
+   T(\varphi_1) = \neg\neg(\neg((p \land q) \land \neg r) \land \neg\neg(p \land \neg\neg(q \land \neg r)))
+   $$

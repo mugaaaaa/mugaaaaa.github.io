@@ -251,12 +251,16 @@ $$
 
 ## 第 6 题
 6．设三维 Gauss 分布随机向量 $\boldsymbol{X} = (X_1, X_2, X_3)^\mathrm{T}$，均值为 $0$，协方差阵为
-$$\boldsymbol{\Sigma} = \begin{pmatrix} \frac{5}{3} & -\frac{1}{3} & -\frac{2}{3} \\ -\frac{1}{3} & \frac{8}{3} & \frac{1}{3} \\ -\frac{2}{3} & \frac{1}{3} & \frac{5}{3} \end{pmatrix}$$
+$$
+\boldsymbol{\Sigma} = \begin{pmatrix} \frac{5}{3} & -\frac{1}{3} & -\frac{2}{3} \\ -\frac{1}{3} & \frac{8}{3} & \frac{1}{3} \\ -\frac{2}{3} & \frac{1}{3} & \frac{5}{3} \end{pmatrix}
+$$
 试求矩阵 $\boldsymbol{A}$，使得对 $\boldsymbol{X}$ 作线性变换 $\boldsymbol{Y} = \boldsymbol{A}\boldsymbol{X}$ 后，$\boldsymbol{Y}$ 的各个分量统计独立。
 
 > 设 $Y$ 的协方差矩阵为 $\Sigma'$，则 $\Sigma' = A \Sigma A^T$，我们需要找一个 $A$，使得 $\Sigma' = A \Sigma A^T$ 为正交阵。
 > 先求 $\Sigma$ 特征值：
-> $$|\lambda I - \Sigma| = \begin{vmatrix} \lambda - \frac{5}{3} & \frac{1}{3} & \frac{2}{3} \\ \frac{1}{3} & \lambda - \frac{5}{3} & -\frac{1}{3} \\ \frac{2}{3} & -\frac{1}{3} & \lambda - \frac{5}{3} \end{vmatrix} = 0$$
+> $$
+> |\lambda I - \Sigma| = \begin{vmatrix} \lambda - \frac{5}{3} & \frac{1}{3} & \frac{2}{3} \\ \frac{1}{3} & \lambda - \frac{5}{3} & -\frac{1}{3} \\ \frac{2}{3} & -\frac{1}{3} & \lambda - \frac{5}{3} \end{vmatrix} = 0
+> $$
 >
 > 简化简得 $(\lambda - 1)(\lambda - 2)(\lambda - 3) = 0$
 > 故 $\lambda_1 = 1, \lambda_2 = 2, \lambda_3 = 3$
@@ -273,7 +277,9 @@ $$\boldsymbol{\Sigma} = \begin{pmatrix} \frac{5}{3} & -\frac{1}{3} & -\frac{2}{3
 
 ## 第 7 题
 7．设三维 Gauss 分布随机向量 $\boldsymbol{X} = (X_1, X_2, X_3)^\mathrm{T}$，均值为 $0$，协方差阵为
-$$\boldsymbol{\Sigma} = \begin{pmatrix} 4 & 2 & 2 \\ 2 & 1 & 1 \\ 2 & 1 & 1 \end{pmatrix}$$
+$$
+\boldsymbol{\Sigma} = \begin{pmatrix} 4 & 2 & 2 \\ 2 & 1 & 1 \\ 2 & 1 & 1 \end{pmatrix}
+$$
 问 $\boldsymbol{X}$ 的三个分量间是否有线性相关性？如果有，求出线性相关的表达式及其退化形式的概率密度。
 
 > $|\Sigma| = \begin{vmatrix} 4 & 2 & 2 \\ 2 & 1 & 1 \\ 2 & 1 & 1 \end{vmatrix} = 0$，故为线性相关性
@@ -281,7 +287,9 @@ $$\boldsymbol{\Sigma} = \begin{pmatrix} 4 & 2 & 2 \\ 2 & 1 & 1 \\ 2 & 1 & 1 \end
 > 下面找线性相关关系式：
 > 找一组非零常数 $c_1, c_2, c_3$，使得 $Var(c_1 X_1 + c_2 X_2 + c_3 X_3) = 0$。
 > 令 $\vec{c} = (c_1, c_2, c_3)^T \in \mathbb{R}^3$，这写成 $Var(\vec{c}^T X) = 0$。
-> $$Var(\vec{c}^T X) = \vec{c}^T \Sigma \vec{c} = 0 \Rightarrow \vec{c}^T \Sigma \vec{c} = \vec{0}$$
+> $$
+> Var(\vec{c}^T X) = \vec{c}^T \Sigma \vec{c} = 0 \Rightarrow \vec{c}^T \Sigma \vec{c} = \vec{0}
+> $$
 > 即 $\Sigma \vec{c} = 0$
 > 
 > 解得 $\begin{cases} X_1 = 2 X_3 \\ X_2 = 2 X_3 \end{cases}$
@@ -290,8 +298,12 @@ $$\boldsymbol{\Sigma} = \begin{pmatrix} 4 & 2 & 2 \\ 2 & 1 & 1 \\ 2 & 1 & 1 \end
 > 用 $X_3$ 表示：
 > 
 > $E[X_3] = 0$, $Var(X_3) = \Sigma_{33} = 1$
-> $$f_{X_3}(x_3) = \frac{1}{\sqrt{2\pi}} e^{-x_3^2 / 2}$$
+> $$
+> f_{X_3}(x_3) = \frac{1}{\sqrt{2\pi}} e^{-x_3^2 / 2}
+> $$
 > 
 > 由于 $\begin{cases} X_1 = 2X_3 \\ X_2 = X_3 \end{cases}$ ，将确定性的约束转化为 $\delta$ 函数：
 > 
-> $$f(x_1, x_2, x_3) = \frac{1}{\sqrt{2\pi}} e^{-x_3^2 / 2} \cdot \delta(x_1 - 2x_3) \cdot \delta(x_2 - x_3)$$
+> $$
+> f(x_1, x_2, x_3) = \frac{1}{\sqrt{2\pi}} e^{-x_3^2 / 2} \cdot \delta(x_1 - 2x_3) \cdot \delta(x_2 - x_3)
+> $$

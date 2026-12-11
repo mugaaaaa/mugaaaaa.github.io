@@ -133,9 +133,9 @@ AGWE 通过**层次聚类**将属性文本划分为语义一致的属性组，�
 为了提升属性权重估计精度，在 AGWE 中引入**跨注意力机制**：
 
 * 图像特征：
-  \( F_v \in \mathbb{R}^{H \times W \times C} \)
+  $ F_v \in \mathbb{R}^{H \times W \times C} $
 * 文本特征：
-  \( F_t \in \mathbb{R}^{G \times L \times C} \)
+  $ F_t \in \mathbb{R}^{G \times L \times C} $
 
 通过 MLP 投影到统一语义空间，并通过 cross-attention 实现图文对齐：
 $$
@@ -146,15 +146,15 @@ $$
 
 首先使用 CLIP 文本编码器提取属性特征：
 
-\[
+$$
 f_t = \mathrm{CLIP}_{text}(t)
-\]
+$$
 
 然后用 K-means 进行聚类，优化目标为最小化类内距离：
 
-\[
+$$
 S_{min} = \sum_{k=1}^{K} \sum_{f_i \in S_k} |f_i - \mu_k|^2
-\]
+$$
 
 ---
 
@@ -166,20 +166,20 @@ S_{min} = \sum_{k=1}^{K} \sum_{f_i \in S_k} |f_i - \mu_k|^2
   $$
   \mathcal{L}_{itc}=-\frac{1}{N}\sum_{i=1}^N \log \frac{\exp(\mathrm{sim}(v_i,t_i)/\tau)}{\sum_{j\neq i} \exp(\mathrm{sim}(v_i,t_j)/\tau)}
   $$
-  > 该损失可以看作对条件概率 \(P(t_i \mid v_i)\) 的负对数似然估计，其中
-  > \[
+  > 该损失可以看作对条件概率 $P(t_i \mid v_i)$ 的负对数似然估计，其中
+  > $$
   > P(t_j \mid v_i)=\frac{\exp(\mathrm{sim}(v_i,t_j)/\tau)}{\sum_k \exp(\mathrm{sim}(v_i,t_k)/\tau)}
-  > \]
-  > 是通过 softmax 定义的分布。因此，ITC 实质上是在最大化正确匹配对的对数似然，即最大化 \(\log P(t_i \mid v_i)\)。从优化角度看，该损失推动正样本对 \((v_i,t_i)\) 的相似度 \(\mathrm{sim}(v_i,t_i)\) 增大，同时通过归一化项抑制所有负样本对 \((v_i,t_j, j\neq i)\) 的相似度。温度参数 \(\tau\) 控制分布的平滑性，其缩放作用等价于对相似度进行重标定，从而影响梯度大小与判别间隔。
+  > $$
+  > 是通过 softmax 定义的分布。因此，ITC 实质上是在最大化正确匹配对的对数似然，即最大化 $\log P(t_i \mid v_i)$。从优化角度看，该损失推动正样本对 $(v_i,t_i)$ 的相似度 $\mathrm{sim}(v_i,t_i)$ 增大，同时通过归一化项抑制所有负样本对 $(v_i,t_j, j\neq i)$ 的相似度。温度参数 $\tau$ 控制分布的平滑性，其缩放作用等价于对相似度进行重标定，从而影响梯度大小与判别间隔。
 * **ITM（图文匹配损失）**：学习匹配概率
   $$
   \mathcal{L}_{itm}=-\frac{1}{N}\sum_{i=1}^N \left[s_i \log p_i + (1-s_i)\log(1-p_i)\right]
   $$
-  > 该损失是标准的二分类交叉熵损失，其目标是最小化真实分布 \(s_i \in {0,1}\) 与模型预测分布 \(p_i\) 之间的 KL 散度。等价地，它是在最大化伯努利分布的对数似然函数：
-  > \[
+  > 该损失是标准的二分类交叉熵损失，其目标是最小化真实分布 $s_i \in {0,1}$ 与模型预测分布 $p_i$ 之间的 KL 散度。等价地，它是在最大化伯努利分布的对数似然函数：
+  > $$
   > \max \sum_i \log P(s_i \mid v_i, t_i)
-  > \]
-  > 其中 \(p_i = P(s_i=1 \mid v_i, t_i)\)。当 \(s_i=1\) 时，损失项为 \(-\log p_i\)，推动 \(p_i \to 1\)；当 \(s_i=0\) 时，损失项为 \(-\log(1-p_i)\)，推动 \(p_i \to 0\)。因此，从数学上讲，ITM 是对图文匹配事件的概率建模，通过最小化交叉熵实现对匹配与不匹配样本的判别学习。
+  > $$
+  > 其中 $p_i = P(s_i=1 \mid v_i, t_i)$。当 $s_i=1$ 时，损失项为 $-\log p_i$，推动 $p_i \to 1$；当 $s_i=0$ 时，损失项为 $-\log(1-p_i)$，推动 $p_i \to 0$。因此，从数学上讲，ITM 是对图文匹配事件的概率建模，通过最小化交叉熵实现对匹配与不匹配样本的判别学习。
 目标：
 - 拉近正样本（匹配对）,拉远负样本（不匹配对）。和 CLIP-ReID 一致
 
@@ -189,9 +189,9 @@ S_{min} = \sum_{k=1}^{K} \sum_{f_i \in S_k} |f_i - \mu_k|^2
 
 在推理阶段，AGWE 输出每个属性组的重要性权重：
 
-\[
+$$
 W = \mathrm{topk}(\mathrm{softmax}(F_{AGWE}(v)))
-\]
+$$
 
 只保留最重要的 k 个属性组，其余置零
 
@@ -218,17 +218,17 @@ MoLE 被插入在：CLIP 视觉编码器中的 **MHSA（多头自注意力）之
 
 #### 专家选择（Gating机制）
 
-通过 gating 向量 \( G \) 选择最重要的 k 个专家：
+通过 gating 向量 $ G $ 选择最重要的 k 个专家：
 
-\[
+$$
 G = \mathrm{topk}\left(\mathrm{softmax}\left(\frac{1}{\tau}(\lambda \cdot \mathcal{G}(W_{AGWE}) + \varepsilon)\right)\right)
-\]
+$$
 
 > 其中：
-> * \( W_{AGWE} \)：来自 AGWE 的属性权重
-> * \( \mathcal{G}(\cdot) \)：映射到专家空间
-> * \( \tau \)：温度参数
-> * \( \lambda \)：调节系数
+> * $ W_{AGWE} $：来自 AGWE 的属性权重
+> * $ \mathcal{G}(\cdot) $：映射到专家空间
+> * $ \tau $：温度参数
+> * $ \lambda $：调节系数
 > * top-k：只保留最重要的 k 个专家
 
 
@@ -238,29 +238,29 @@ G = \mathrm{topk}\left(\mathrm{softmax}\left(\frac{1}{\tau}(\lambda \cdot \mathc
 
 ##### 1. 属性专家特征（局部语义）
 
-\[
+$$
 y_e = \sum_{e=1}^{E} G_e f_e(x_i)
-\]
+$$
 
 ##### 2. 通用专家特征（全局信息）
 
-\[
+$$
 y_u = w_0 f_u(x_i)
-\]
+$$
 
 ##### 3. 原始编码特征（baseline）
 
-\[
+$$
 y_o = \mathcal{I}(x_i)
-\]
+$$
 
 #### 最终输出
 
 三部分融合得到最终特征：
 
-\[
+$$
 y_i = y_e + y_u + y_o
-\]
+$$
 
 含义：
 * 局部属性信息（细粒度）
@@ -290,9 +290,9 @@ y_i = y_e + y_u + y_o
 
 更新属性权重：
 
-\[
+$$
 M = {(y_o + y_e)\cdot y_t^T}_{i=1}^{m}
-\]
+$$
 
 作用：
 * 让属性权重随任务变化动态调整
@@ -303,19 +303,19 @@ M = {(y_o + y_e)\cdot y_t^T}_{i=1}^{m}
 使用经典 ReID 损失：
 
 * **ID Loss（分类损失）**
-  \[
+  $$
   \mathcal{L}_{id} = -\sum q_k \log(p_k)
-  \]
+  $$
 
 * **Triplet Loss（三元组损失）**
-  \[
+  $$
   \mathcal{L}_{tri} = \max(d_p - d_n + \alpha, 0)
-  \]
+  $$
 
 * 总损失：
-  \[
+  $$
   \mathcal{L}_{ue} = \mathcal{L}_{id} + \mathcal{L}_{tri}
-  \]
+  $$
 
 作用：保证基础识别能力
 

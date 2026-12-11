@@ -15,21 +15,21 @@ layout: vertical
 
 ## 行内公式
 
-行内公式 \(E = mc^2\)，
+行内公式 $E = mc^2$，
 
-双 Dollar 形式： $a^2 + b^2 = c^2$
+勾股定理：$a^2 + b^2 = c^2$
 
-带上下标 \(\sum_{i=1}^{n} a_i x^i\)。
+带上下标 $\sum_{i=1}^{n} a_i x^i$。
 
 ## 块级公式
 
- LaTeX 方括号块级公式：
+高斯积分：
 
-\[
+$$
 \int_{-\infty}^{\infty} e^{-x^2}\,dx = \sqrt{\pi}
-\]
+$$
 
-Dollar 双美元块级公式：
+矩阵：
 
 $$
 A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}
@@ -37,14 +37,14 @@ $$
 
 ## 列表中的公式
 
-- 行内 \(\nabla \cdot \mathbf{E} = \rho/\varepsilon_0\)
-- Dollar 形式 $\lim_{x \to 0} \frac{\sin x}{x} = 1$
+- 行内 $\nabla \cdot \mathbf{E} = \rho/\varepsilon_0$
+- 极限 $\lim_{x \to 0} \frac{\sin x}{x} = 1$
 
 ## 表格中的公式
 
 | 符号 | 公式 |
 | --- | --- |
-| 求和 | \(\sum_{i=1}^{n} a_i\) |
+| 求和 | $\sum_{i=1}^{n} a_i$ |
 | 分式 | $\dfrac{a}{b}$ |
 
 ## 代码块

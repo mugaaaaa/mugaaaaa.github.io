@@ -36,7 +36,9 @@ lang: zh_CN
 
 可扩路的关键性质：将路上的匹配边与非匹配边互换（"翻转"），匹配大小增加 1：
 
-$$M' = M \triangle P \quad \Rightarrow \quad |M'| = |M| + 1.$$
+$$
+M' = M \triangle P \quad \Rightarrow \quad |M'| = |M| + 1.
+$$
 
 （$\triangle$ 是对称差：$A\triangle B=(A\cup B)\setminus(A\cap B)$）
 
@@ -62,7 +64,9 @@ $H$ 的结构分析（关键步骤）：
 3. 在**偶圈**分量中，$|M_1\cap C|=|M\cap C|$，对差值无贡献。
 4. 在**路**分量中，路两端的边属于同一个匹配，若 $|M_1|>|M|$ 则某条路满足 $|M_1\cap P|=|M\cap P|+1$。
 
-$$|M_1| > |M| \Rightarrow \text{存在路分量 } P \text{ 使得 }|M_1 \cap P| > |M \cap P|$$
+$$
+|M_1| > |M| \Rightarrow \text{存在路分量 } P \text{ 使得 }|M_1 \cap P| > |M \cap P|
+$$
 
 这样的路 $P$ 两端点均为 $M$-非饱和 → $P$ 是 $M$-可扩路。矛盾。$\blacksquare$
 
@@ -77,7 +81,9 @@ $$|M_1| > |M| \Rightarrow \text{存在路分量 } P \text{ 使得 }|M_1 \cap P| 
 设 $G=(X\cup Y,E)$ 是二部图，$|X|\leq|Y|$。
 
 > **定理**　$G$ 存在饱和 $X$ 中每个顶点的匹配（称为 **X-饱和匹配**）
-> $$\iff \quad \forall S \subseteq X,\quad |N(S)| \geq |S|.$$
+> $$
+> \iff \quad \forall S \subseteq X,\quad |N(S)| \geq |S|.
+> $$
 > 右边称为 **Hall 条件**（相异代表系条件）。
 
 ### 证明
@@ -88,7 +94,9 @@ $$|M_1| > |M| \Rightarrow \text{存在路分量 } P \text{ 使得 }|M_1 \cap P| 
 
 构造集合：
 
-$$Z = \{v \in V \mid \exists \text{ 从 } u \text{ 出发的 } M^*\text{-交错路到达 } v\}.$$
+$$
+Z = \{v \in V \mid \exists \text{ 从 } u \text{ 出发的 } M^*\text{-交错路到达 } v\}.
+$$
 
 令 $S = X\cap Z$，$T = Y\cap Z$，则：
 
@@ -97,7 +105,9 @@ $$Z = \{v \in V \mid \exists \text{ 从 } u \text{ 出发的 } M^*\text{-交错�
 3. 因此 $N(S)=T$（$S$ 的邻域恰好是 $T$）。
 4. $M^*$ 将 $T$ 中每个点与 $S\setminus\{u\}$ 中的点——一一对应（因为 $u$ 是非饱和点，$S$ 其余点都被 $M^*$ 饱和）：
 
-$$|T| = |S| - 1 < |S|.$$
+$$
+|T| = |S| - 1 < |S|.
+$$
 
 故 $|N(S)|=|T|<|S|$，Hall 条件不成立，矛盾。$\blacksquare$
 
@@ -105,7 +115,9 @@ $$|T| = |S| - 1 < |S|.$$
 
 有限集族 $\mathcal{F}=\{A_1,\dots,A_n\}$，**相异代表系（SDR）** 是从各 $A_i$ 各取一个不同的代表元 $a_i$。
 
-$$\text{SDR 存在} \iff \forall I\subseteq\{1,\dots,n\},\quad \left|\bigcup_{i\in I} A_i\right| \geq |I|.$$
+$$
+\text{SDR 存在} \iff \forall I\subseteq\{1,\dots,n\},\quad \left|\bigcup_{i\in I} A_i\right| \geq |I|.
+$$
 
 建二部图：左侧放 $A_i$，右侧放全集元素，$A_i$ 与它包含的元素连边，Hall 定理即得。
 
@@ -118,7 +130,9 @@ $$\text{SDR 存在} \iff \forall I\subseteq\{1,\dots,n\},\quad \left|\bigcup_{i\
 **顶点覆盖（vertex cover）**：顶点子集 $K\subseteq V$，使得 $G$ 的**每条边**至少有一个端点在 $K$ 中。
 
 > **定理（König，仅对二部图成立）**
-> $$\text{最大匹配的大小} = \text{最小顶点覆盖的大小}.$$
+> $$
+> \text{最大匹配的大小} = \text{最小顶点覆盖的大小}.
+> $$
 > 即 $\nu(G) = \tau(G)$（$\nu$ = matching number，$\tau$ = vertex cover number）。
 
 > **一般图中 $\nu(G)\leq\tau(G)$ 恒成立**（每条匹配边至少需要一个端点来覆盖），König 定理给出等号，且仅二部图保证等号。
@@ -129,7 +143,9 @@ $$\text{SDR 存在} \iff \forall I\subseteq\{1,\dots,n\},\quad \left|\bigcup_{i\
 
 取 Hall 定理证明中的 $S\subseteq X$、$T\subseteq Y$（从每个 $M^*$-非饱和的 $u\in X$ 出发建交错树，取所有这类 $u$ 的并集来定义 $S,T$），令
 
-$$K^* = (X \setminus S) \cup T.$$
+$$
+K^* = (X \setminus S) \cup T.
+$$
 
 **$K^*$ 是顶点覆盖**：设 $xy\in E$，$x\in X$，$y\in Y$。
 - 若 $x\in X\setminus S$，则 $x\in K^*$，边被覆盖。
@@ -183,7 +199,9 @@ $|X|=|Y|=n$，每轮 (a)→(b)→(c) 最坏扫遍 $m$ 条边，共 $n$ 轮 → $
 ![Tutte 定理示例](./figures/fig7-tutte-example.svg)
 
 > **定理**　（一般图）$G$ 有完美匹配
-> $$\iff \quad \forall S \subseteq V,\quad o(G-S) \leq |S|.$$
+> $$
+> \iff \quad \forall S \subseteq V,\quad o(G-S) \leq |S|.
+> $$
 > 其中 $o(G-S)$ 是 $G-S$ 的**奇数阶连通分量**的个数。
 
 ### 为什么奇分支是障碍
@@ -208,7 +226,9 @@ $|X|=|Y|=n$，每轮 (a)→(b)→(c) 最坏扫遍 $m$ 条边，共 $n$ 轮 → $
 
 对每个奇分支 $G_i$，令 $m_i$ = 从 $S$ 到 $G_i$ 的边数，则（在 $G$ 中看 $G_i$ 的顶点总度数）：
 
-$$3|V(G_i)| = 2|E(G_i)| + m_i \quad \Rightarrow \quad m_i = 3|V(G_i)| - 2|E(G_i)|.$$
+$$
+3|V(G_i)| = 2|E(G_i)| + m_i \quad \Rightarrow \quad m_i = 3|V(G_i)| - 2|E(G_i)|.
+$$
 
 - $|V(G_i)|$ 是奇数，$2|E(G_i)|$ 是偶数，故 $m_i$ 为**奇数**。
 - 无割边 $\Rightarrow$ $m_i\neq 1$（否则 $G_i$ 与 $S$ 之间只有一条边，即割边）。
@@ -216,7 +236,9 @@ $$3|V(G_i)| = 2|E(G_i)| + m_i \quad \Rightarrow \quad m_i = 3|V(G_i)| - 2|E(G_i)
 
 对 $S$ 的顶点总度数（$G$ 是 3-正则）：
 
-$$3|S| = 2|E(G[S])| + \sum_{i=1}^{k} m_i \geq \sum_{i=1}^{k} m_i \geq 3k = 3\,o(G-S).$$
+$$
+3|S| = 2|E(G[S])| + \sum_{i=1}^{k} m_i \geq \sum_{i=1}^{k} m_i \geq 3k = 3\,o(G-S).
+$$
 
 故 $o(G-S)\leq|S|$，Tutte 条件成立，$G$ 有完美匹配。$\blacksquare$
 
@@ -228,11 +250,15 @@ $$3|S| = 2|E(G[S])| + \sum_{i=1}^{k} m_i \geq \sum_{i=1}^{k} m_i \geq 3k = 3\,o(
 
 **证明**：设 $G=(X\cup Y,E)$ 是 $k$-正则二部图，对任意 $S\subseteq X$，令
 
-$$E_1 = \{e\in E \mid e \text{ 有端点在 } S\},\quad E_2 = \{e\in E \mid e \text{ 有端点在} N(S)\}.$$
+$$
+E_1 = \{e\in E \mid e \text{ 有端点在 } S\},\quad E_2 = \{e\in E \mid e \text{ 有端点在} N(S)\}.
+$$
 
 由 $k$-正则：$|E_1|=k|S|$，$|E_2|=k|N(S)|$。又 $E_1\subseteq E_2$（$S$ 的每条出边的另一端点在 $N(S)$），故
 
-$$k|S| = |E_1| \leq |E_2| = k|N(S)| \quad \Rightarrow \quad |N(S)|\geq|S|.$$
+$$
+k|S| = |E_1| \leq |E_2| = k|N(S)| \quad \Rightarrow \quad |N(S)|\geq|S|.
+$$
 
 Hall 条件成立，存在 $X$-饱和匹配。又 $k$-正则 $\Rightarrow$ $|X|=|Y|$，故该匹配是完美匹配。$\blacksquare$
 
@@ -266,14 +292,26 @@ Hall 条件成立，存在 $X$-饱和匹配。又 $k$-正则 $\Rightarrow$ $|X|=
 
 ## 11. 核心公式速查
 
-$$|M \triangle P| = |M|+1 \quad (P \text{ 是 }M\text{-可扩路，翻转后})$$
+$$
+|M \triangle P| = |M|+1 \quad (P \text{ 是 }M\text{-可扩路，翻转后})
+$$
 
-$$\text{Hall 条件：} \forall S\subseteq X,\; |N(S)|\geq|S|$$
+$$
+\text{Hall 条件：} \forall S\subseteq X,\; |N(S)|\geq|S|
+$$
 
-$$\text{König：} \nu(G)=\tau(G) \quad (G \text{ 是二部图})$$
+$$
+\text{König：} \nu(G)=\tau(G) \quad (G \text{ 是二部图})
+$$
 
-$$\alpha(G)+\tau(G)=n \quad (\text{独立集与覆盖互补})$$
+$$
+\alpha(G)+\tau(G)=n \quad (\text{独立集与覆盖互补})
+$$
 
-$$\text{Tutte：} o(G-S)\leq|S| \iff G \text{ 有完美匹配}$$
+$$
+\text{Tutte：} o(G-S)\leq|S| \iff G \text{ 有完美匹配}
+$$
 
-$$m_i = 3|V(G_i)|-2|E(G_i)| \geq 3 \quad (G \text{ 是无割边 3-正则，Petersen 定理关键步})$$
+$$
+m_i = 3|V(G_i)|-2|E(G_i)| \geq 3 \quad (G \text{ 是无割边 3-正则，Petersen 定理关键步})
+$$
