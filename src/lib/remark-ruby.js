@@ -1,7 +1,4 @@
-const escapeHtml = (value) => value
-  .replaceAll('&', '&amp;')
-  .replaceAll('<', '&lt;')
-  .replaceAll('>', '&gt;');
+import { escapeHtml } from './escape-html.js';
 
 const renderPlainText = (value) => escapeHtml(value)
   .replaceAll('\\(', '(')
@@ -45,7 +42,7 @@ const transformRubyCodeBlocks = (node) => {
   }
 
   node.children = node.children.map((child) => {
-    if (child.type === 'code' && child.lang === 'ruby') {
+    if (child.type === 'code' && child.lang === 'ruby-annotation') {
       return {
         type: 'html',
         value: renderRubyBlock(child.value),
