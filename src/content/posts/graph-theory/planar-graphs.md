@@ -45,7 +45,9 @@ lang: zh_CN
 ### 2.1 面次数公式
 
 > **定理 1**　设 $G=(n,m)$ 是平面图，则
-> $$\sum_{f \in \Phi} \deg(f) = 2m.$$
+> $$
+> \sum_{f \in \Phi} \deg(f) = 2m.
+> $$
 
 **证明**：每条边 $e$：若 $e$ 是割边，则 $e$ 在同一个面的边界上计两次；若 $e$ 不是割边，则 $e$ 恰是两个面的公共边各计一次。故每条边恰好贡献 2 到总次数之和。$\blacksquare$
 
@@ -54,12 +56,16 @@ lang: zh_CN
 ### 2.2 欧拉公式
 
 > **定理 2（欧拉公式）**　设 $G=(n,m)$ 是**连通**平面图，$\varphi$ 是面数，则
-> $$n - m + \varphi = 2.$$
+> $$
+> n - m + \varphi = 2.
+> $$
 
 **证明**：
 - **情形 1（$G$ 是树）**：$m = n-1$，$\varphi = 1$（只有外部面），$n-(n-1)+1=2$。$\checkmark$
 - **情形 2（$G$ 不是树）**：$G$ 有非割边 $e$。则 $G-e$ 仍连通（边数 $m-1$，面数 $\varphi-1$，顶点数 $n$ 不变）。由归纳假设，$G-e$ 满足欧拉公式：
-$$n-(m-1)+(\varphi-1)=2 \implies n-m+\varphi=2. \quad \blacksquare$$
+$$
+n-(m-1)+(\varphi-1)=2 \implies n-m+\varphi=2. \quad \blacksquare
+$$
 
 **推论 1**：$G$ 有 $k$ 个连通分支时，$n - m + \varphi = k+1$。
 
@@ -73,11 +79,15 @@ $$n-(m-1)+(\varphi-1)=2 \implies n-m+\varphi=2. \quad \blacksquare$$
 
 若连通平面图每个面次数 $\geq l \geq 3$，则
 
-$$m \leq \frac{l}{l-2}(n-2).$$
+$$
+m \leq \frac{l}{l-2}(n-2).
+$$
 
 **推导**：$l\varphi \leq \sum \deg(f) = 2m \Rightarrow \varphi \leq \dfrac{2m}{l}$。代入 $\varphi = 2-n+m$：
 
-$$2-n+m \leq \frac{2m}{l} \implies m\left(1-\frac{2}{l}\right) \leq n-2 \implies m \leq \frac{l}{l-2}(n-2).$$
+$$
+2-n+m \leq \frac{2m}{l} \implies m\left(1-\frac{2}{l}\right) \leq n-2 \implies m \leq \frac{l}{l-2}(n-2).
+$$
 
 ### 推论 3（简单平面图边数上界）
 
@@ -128,11 +138,15 @@ $$2-n+m \leq \frac{2m}{l} \implies m\left(1-\frac{2}{l}\right) \leq n-2 \implies
 
 由次数公式 $2m=\varphi l$，握手定理 $2m=nr$，代入欧拉公式，可以解得：
 
-$$n = \frac{4l}{2l - lr + 2r}$$
+$$
+n = \frac{4l}{2l - lr + 2r}
+$$
 
 $n > 0$ 要求 $2(l+r) > lr$，即：
 
-$$\frac{1}{l} + \frac{1}{r} > \frac{1}{2}, \quad l \geq 3,\; r \geq 3$$
+$$
+\frac{1}{l} + \frac{1}{r} > \frac{1}{2}, \quad l \geq 3,\; r \geq 3
+$$
 
 **该不等式组的正整数解恰好 5 组**：
 
@@ -197,7 +211,9 @@ $$\frac{1}{l} + \frac{1}{r} > \frac{1}{2}, \quad l \geq 3,\; r \geq 3$$
 
 **证明**：设 $G$ 是 $n$ 阶可平面图，则 $m(G) \leq 3n-6$。
 
-$$m(\bar{G}) = m(K_n) - m(G) \geq \frac{n(n-1)}{2} - (3n-6)$$
+$$
+m(\bar{G}) = m(K_n) - m(G) \geq \frac{n(n-1)}{2} - (3n-6)
+$$
 
 令 $f(n) = \frac{1}{2}(n^2-13n+24)$，当 $n \geq 11$ 时 $f(n) > 0$，故 $m(\bar{G}) > 3n-6$，$\bar{G}$ 是非平面图。（验证 $n=8$ 时可构造两者都平面的例子，$n=9$ 起补图必非平面。）$\blacksquare$
 
@@ -231,18 +247,34 @@ $$m(\bar{G}) = m(K_n) - m(G) \geq \frac{n(n-1)}{2} - (3n-6)$$
 
 ## 9. 核心公式速查
 
-$$\sum_{f\in\Phi}\deg(f)=2m \quad \text{（面次数公式，类比握手定理）}$$
+$$
+\sum_{f\in\Phi}\deg(f)=2m \quad \text{（面次数公式，类比握手定理）}
+$$
 
-$$n - m + \varphi = 2 \quad \text{（欧拉公式，连通平面图）}$$
+$$
+n - m + \varphi = 2 \quad \text{（欧拉公式，连通平面图）}
+$$
 
-$$n - m + \varphi = k+1 \quad \text{（}k\text{ 个连通分支）}$$
+$$
+n - m + \varphi = k+1 \quad \text{（}k\text{ 个连通分支）}
+$$
 
-$$m \leq \frac{l}{l-2}(n-2) \quad \text{（每面次数}\geq l\geq3\text{）}$$
+$$
+m \leq \frac{l}{l-2}(n-2) \quad \text{（每面次数}\geq l\geq3\text{）}
+$$
 
-$$m \leq 3n-6 \quad \text{（简单可平面图，}l=3\text{）}$$
+$$
+m \leq 3n-6 \quad \text{（简单可平面图，}l=3\text{）}
+$$
 
-$$m \leq 2n-4 \quad \text{（简单二部可平面图，}l=4\text{）}$$
+$$
+m \leq 2n-4 \quad \text{（简单二部可平面图，}l=4\text{）}
+$$
 
-$$\delta(G) \leq 5 \quad \text{（简单平面图）}$$
+$$
+\delta(G) \leq 5 \quad \text{（简单平面图）}
+$$
 
-$$\frac{1}{l}+\frac{1}{r}>\frac{1}{2} \quad (l\geq3,r\geq3) \quad \text{（5 种正多面体的充要条件）}$$
+$$
+\frac{1}{l}+\frac{1}{r}>\frac{1}{2} \quad (l\geq3,r\geq3) \quad \text{（5 种正多面体的充要条件）}
+$$

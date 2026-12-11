@@ -79,10 +79,14 @@ $$
 
 
 对于任意 $U \in \mathbb{R}^{m \times m}$ 和 $V \in \mathbb{R}^{n \times n}$，由于迹的循环不变性 $\operatorname{tr}(XYZ) = \operatorname{tr}(ZXY)$，可以推出线性变换不改变 Frobenius 范数：
-$$\Vert{}UAV\Vert{}_F^2 = \operatorname{tr}(V^T A^T U^T U A V) = \operatorname{tr}(V^T A^T A V) = \operatorname{tr}(A^T A V V^T) = \operatorname{tr}(A^T A) = \Vert{}A\Vert{}_F^2$$
+$$
+\Vert{}UAV\Vert{}_F^2 = \operatorname{tr}(V^T A^T U^T U A V) = \operatorname{tr}(V^T A^T A V) = \operatorname{tr}(A^T A V V^T) = \operatorname{tr}(A^T A) = \Vert{}A\Vert{}_F^2
+$$
 
 进一步地，在奇异值分解 $A = U \Sigma V^T$ 下，有：
-$$\Vert{}A\Vert{}_F = \Vert{}\Sigma\Vert{}_F = \sqrt{\sum_{i} \sigma_i^2}$$
+$$
+\Vert{}A\Vert{}_F = \Vert{}\Sigma\Vert{}_F = \sqrt{\sum_{i} \sigma_i^2}
+$$
 
 #### 诱导（算子）范数 Induced Norm / Operator Norm
 

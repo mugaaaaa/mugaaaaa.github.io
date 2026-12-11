@@ -45,7 +45,9 @@ $$
 \frac{(j+2)!}{2} = 3 \cdot 4 \cdots (j+2) \ge 3^j
 $$
 therefore:
-$$\frac{2}{(j+2)!} \le \frac{1}{3^j}$$
+$$
+\frac{2}{(j+2)!} \le \frac{1}{3^j}
+$$
 when $0 \le u < 3$:
 
 $$

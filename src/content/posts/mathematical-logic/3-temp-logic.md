@@ -17,7 +17,9 @@ lang: zh_CN
 
 ## 二、线性时序逻辑文法
 
-$$\varphi ::= p \mid \neg \varphi \mid \varphi \land \psi \mid X\varphi \mid F\varphi \mid G\varphi \mid \varphi U \psi$$
+$$
+\varphi ::= p \mid \neg \varphi \mid \varphi \land \psi \mid X\varphi \mid F\varphi \mid G\varphi \mid \varphi U \psi
+$$
 
 * $X$: next.
 * $F$: Future　某个未来状态

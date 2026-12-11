@@ -64,7 +64,9 @@ lang: zh_CN
 | 对偶 | — | — | $x(t)\!\leftrightarrow\!X(j\omega)\Rightarrow X(jt)\!\leftrightarrow\!2\pi x(-\omega)$ | — |
 
 **单边 Laplace 微分（带初值，解微分方程用）**：
-$$\dot x\to s\mathcal X(s)-x(0^-),\qquad \ddot x\to s^2\mathcal X(s)-s\,x(0^-)-x'(0^-)$$
+$$
+\dot x\to s\mathcal X(s)-x(0^-),\qquad \ddot x\to s^2\mathcal X(s)-s\,x(0^-)-x'(0^-)
+$$
 **初值**：$x(0^+)=\lim\limits_{s\to\infty}sX(s)$；**终值**：$\lim\limits_{t\to\infty}x(t)=\lim\limits_{s\to0}sX(s)$（须除 $s{=}0$ 外极点全在左半平面）。
 
 ### 表 B · DT 家族（DTFS / DTFT / Z）

@@ -19,10 +19,14 @@ lang: zh_CN
 **相关函数：** $R_X(t, s) = \mathbb{E}[X(t)X(s)] \quad \forall t, s$
 
 **宽平稳：**
-$$\begin{cases} \mathbb{E}(X(t)) = \mathbb{E}(X(s)) \\ R_X(t, s) = R_X(t+D, s+D) \end{cases} \quad \text{holds for all } t, s, D$$
+$$
+\begin{cases} \mathbb{E}(X(t)) = \mathbb{E}(X(s)) \\ R_X(t, s) = R_X(t+D, s+D) \end{cases} \quad \text{holds for all } t, s, D
+$$
 
 **严平稳：** $\forall n, t_1, \dots, t_n, D \text{ holds},$
-$$F_{t_1, \dots, t_n}(x_1, \dots, x_n) = F_{t_1+D, \dots, t_n+D}(x_1, \dots, x_n)$$
+$$
+F_{t_1, \dots, t_n}(x_1, \dots, x_n) = F_{t_1+D, \dots, t_n+D}(x_1, \dots, x_n)
+$$
 
 **遍历性：** $\lim_{T \to \infty} \frac{1}{T} \int_{-\frac{T}{2}}^{\frac{T}{2}} X(t)\,dt = \mathbb{E}(X(t))$
 
@@ -37,17 +41,23 @@ $$F_{t_1, \dots, t_n}(x_1, \dots, x_n) = F_{t_1+D, \dots, t_n+D}(x_1, \dots, x_n
 > prove that $\lim_{n \to +\infty} \sup_{x \in \mathbb{R}} \left| P\left(\frac{X_1 + \dots + X_n - n\mu}{\sqrt{n}\sigma} \le x\right) - \Phi(x) \right| = 0$
 >
 > **proof:** $Y_k = \frac{X_k - \mu}{\sigma}, \quad Z_n = \frac{Y_1 + \dots + Y_n}{\sqrt{n}}$
-> $$\begin{aligned}
+> $$
+> \begin{aligned}
 > \varphi_{Z_n}(\omega) &= \mathbb{E}\left(e^{i\omega \frac{Y_1 + \dots + Y_n}{\sqrt{n}}}\right) \\
 > &= \prod_{k=1}^{n} \mathbb{E}\left(e^{i\omega \frac{Y_k}{\sqrt{n}}}\right) \\
 > &= \left(\varphi_{Y_1}\left(\frac{\omega}{\sqrt{n}}\right)\right)^n \quad (\text{because } Y_1, \dots, Y_n \text{ i.i.d.})
-> \end{aligned}$$
+> \end{aligned}
+> $$
 > where
-> $$\begin{aligned}
+> $$
+> \begin{aligned}
 > \varphi_{Y_1}\left(\frac{\omega}{\sqrt{n}}\right) &= 1 + \varphi'_{Y_1}(0)\frac{\omega}{\sqrt{n}} + \frac{1}{2}\varphi''_{Y_1}(0)\left(\frac{\omega}{\sqrt{n}}\right)^2 + o\left(\frac{1}{n}\right) \\
 > &= 1 - \frac{\omega^2}{2n} + o\left(\frac{1}{n}\right)
-> \end{aligned}$$
-> $$\lim_{n \to \infty} \varphi_{Z_n}(\omega) = \lim_{n \to \infty} \left(1 - \frac{\omega^2}{2n} + o\left(\frac{1}{n}\right)\right)^n = e^{-\frac{\omega^2}{2}}$$
+> \end{aligned}
+> $$
+> $$
+> \lim_{n \to \infty} \varphi_{Z_n}(\omega) = \lim_{n \to \infty} \left(1 - \frac{\omega^2}{2n} + o\left(\frac{1}{n}\right)\right)^n = e^{-\frac{\omega^2}{2}}
+> $$
 >
 > $Z \sim N(0, 1)$，进而收敛于 $\Phi(x)$。
 > 下略，用 Pólya 推到一致收敛
@@ -64,7 +74,9 @@ $n$ 步转移概率：$p_{ij}(k, k+n) = P(X_{k+n} = j \mid X_k = i)$
 齐次 Markov 链：$n$ 步转移概率不依赖时间
 
 **2. Chapman-Kolmogorov 方程**
-$$p_{ij}^{(n+m)} = \sum_{k \in E} p_{ik}^{(n)} p_{kj}^{(m)}, \qquad P^{(n+m)} = P^{(n)} P^{(m)}$$
+$$
+p_{ij}^{(n+m)} = \sum_{k \in E} p_{ik}^{(n)} p_{kj}^{(m)}, \qquad P^{(n+m)} = P^{(n)} P^{(m)}
+$$
 
 **3. 状态分类**
 
@@ -95,28 +107,38 @@ $d_i = 1 \to i$ 为 **非周期态**；$d_i > 1 \to i$ 为 **周期态**；$i \l
 > **2 维随机游走常返性：**
 > 
 > 考虑 $x\text{-}y$ 直角坐标系，在一个轴的方向上，由 $0$ 返回 $0$ 必为偶数步且一半朝正方向，一半负方向。则
-> $$\begin{aligned}
+> $$
+> \begin{aligned}
 > p_{00}^{(2k)} &= \binom{2k}{k} \sum_{m=0}^{k} \binom{k}{m}\binom{k}{m}\left(\frac{1}{4}\right)^{2k} \\
 > &= \binom{2k}{k} \sum_{m=0}^{k} \binom{k}{m}\binom{k}{k-m}\left(\frac{1}{4}\right)^{2k} \\
 > &= \binom{2k}{k}\binom{2k}{k}\left(\frac{1}{4}\right)^{2k} \quad (\leftarrow \text{其实直接想重复元素全排列就能到这里}) \\
 > &= \left(\frac{(2k)!}{(k!)^2}\right)^2 \left(\frac{1}{4}\right)^{2k} \\
 > &\sim \left(\frac{\sqrt{4\pi k}\left(\frac{2k}{e}\right)^{2k}}{2\pi k\left(\frac{k}{e}\right)^{2k}}\right)^2 \left(\frac{1}{4}\right)^{2k} = \frac{1}{\pi k}
-> \end{aligned}$$
+> \end{aligned}
+> $$
 > 
 > $\sum_{k=1}^{\infty} p_{00}^{(2k)}$ 发散，所有状态常返。
 >
 > **3 维随机游走常返性：**
-> $$p_{00}^{(2k)} = \sum_{n+m+l=k} \frac{(2k)!}{n!n!m!m!l!l!} \left(\frac{1}{6}\right)^{2k}$$
+> $$
+> p_{00}^{(2k)} = \sum_{n+m+l=k} \frac{(2k)!}{n!n!m!m!l!l!} \left(\frac{1}{6}\right)^{2k}
+> $$
 >
 > 考虑 $3 \mid k$ 的情况，$k = 3j$，不妨设 $n \le m \le l$，
-> $$\frac{(j!)^3}{n!m!l!} = \frac{(n+1)\cdots j \cdot (m+1)\cdots j}{(j+1)\cdots l} \le 1$$
-> $$p_{00}^{(2k)} < \frac{(2k)!}{k!k!}\left(\frac{1}{2}\right)^{2k} \sum_{n+m+l=k} \frac{k!}{n!m!l!} \frac{k!}{(j!)^3} \left(\frac{1}{3}\right)^{2k}$$
+> $$
+> \frac{(j!)^3}{n!m!l!} = \frac{(n+1)\cdots j \cdot (m+1)\cdots j}{(j+1)\cdots l} \le 1
+> $$
+> $$
+> p_{00}^{(2k)} < \frac{(2k)!}{k!k!}\left(\frac{1}{2}\right)^{2k} \sum_{n+m+l=k} \frac{k!}{n!m!l!} \frac{k!}{(j!)^3} \left(\frac{1}{3}\right)^{2k}
+> $$
 > 
-> $$\begin{aligned}
+> $$
+> \begin{aligned}
 > &= \frac{(2k)!}{(k!)^2}\left(\frac{1}{2}\right)^{2k} \cdot 3^k \frac{k!}{(j!)^3}\left(\frac{1}{3}\right)^{2k} \\
 > &\sim \frac{\sqrt{4\pi k}\left(\frac{2k}{e}\right)^{2k}}{\left[\sqrt{2\pi k}\left(\frac{k}{e}\right)^k\right]^2}\left(\frac{1}{2}\right)^{2k} \cdot 3^k \frac{\sqrt{2\pi k}\left(\frac{k}{e}\right)^k}{\left[\sqrt{2\pi \frac{k}{3}}\left(\frac{k}{3e}\right)^{k/3}\right]^3} \cdot \left(\frac{1}{3}\right)^{2k} \\
 > &= \frac{1}{2}\left(\frac{3}{\pi k}\right)^{\frac{3}{2}}
-> \end{aligned}$$
+> \end{aligned}
+> $$
 > 
 > $\sum_{k=1}^{\infty} p_{00}^{(2k)}$ 收敛，所有状态都非常返。
 
@@ -150,41 +172,56 @@ $d_i = 1 \to i$ 为 **非周期态**；$d_i > 1 \to i$ 为 **周期态**；$i \l
 4. $\lim_{\Delta t \to 0} \frac{P(N(t+\Delta t) - N(t) \ge 2)}{P(N(t+\Delta t) - N(t) = 1)} = 0$
 
 **Poisson 过程概率分布：**
-$$P(N(t) = k) = \frac{(\lambda t)^k}{k!} e^{-\lambda t}$$
+$$
+P(N(t) = k) = \frac{(\lambda t)^k}{k!} e^{-\lambda t}
+$$
 
 > **proof:** let $p_k(t) = P(N(t) = k)$
-> $$\begin{aligned}
+> $$
+> \begin{aligned}
 > p_0(t+s) &= P(N(s+t) = 0) = P(N(s) = 0, N(s+t) - N(s) = 0) \\
 > &= P(N(s) = 0)\,P(N(t+s) - N(s) = 0) \\
 > &= P(N(t+s) - N(s) = 0, N(s) - N(0) = 0) \\
 > &= p_0(s) \cdot p_0(t)
-> \end{aligned}$$
+> \end{aligned}
+> $$
 >
 > 故 $p_0(t)$ 为 $a^t$ 的形式，令 $a = e^{-\lambda}$。
 >
-> $$P(N(\Delta t) = 0) = e^{-\lambda \Delta t} = 1 - \lambda \Delta t + o(\Delta t)$$
+> $$
+> P(N(\Delta t) = 0) = e^{-\lambda \Delta t} = 1 - \lambda \Delta t + o(\Delta t)
+> $$
 >
 > 由于 $P(N(\Delta t) = 0) + P(N(\Delta t) = 1) + P(N(\Delta t) \ge 2) = 1$，
-> $$\begin{aligned}
+> $$
+> \begin{aligned}
 > \therefore P(N(\Delta t) = 1) + P(N(\Delta t) \ge 2) &= 1 - P(N(\Delta t) = 0) = \lambda \Delta t + o(\Delta t) \\
 > &= P(N(\Delta t) = 1)\left(1 + \frac{P(N(\Delta t) \ge 2)}{P(N(\Delta t) = 1)}\right) = \lambda \Delta t + o(\Delta t)
-> \end{aligned}$$
+> \end{aligned}
+> $$
 > where $\lim_{\Delta t \to 0} \frac{P(N(\Delta t) \ge 2)}{P(N(\Delta t) = 1)} = 0$
-> $$\begin{aligned}
+> $$
+> \begin{aligned}
 > P(N(\Delta t) = 1) &= (\lambda \Delta t + o(\Delta t))\left(\frac{1}{1 + \frac{P(N(\Delta t) \ge 2)}{P(N(\Delta t) = 1)}}\right) \\
 > &= (\lambda \Delta t + o(\Delta t))\left(\frac{1}{1 + o(1)}\right) \\
 > &= (\lambda \Delta t + o(\Delta t))(1 + o(1)) \\
 > &= \lambda \Delta t + o(\Delta t)
-> \end{aligned}$$
-> $$\begin{aligned}
+> \end{aligned}
+> $$
+> $$
+> \begin{aligned}
 > P(N(\Delta t) \ge 2) &= 1 - P(N(\Delta t) = 1) - P(N(\Delta t) = 0) \\
 > &= 1 - (\lambda \Delta t + o(\Delta t)) - (1 - \lambda \Delta t + o(\Delta t)) \\
 > &= o(\Delta t)
-> \end{aligned}$$
+> \end{aligned}
+> $$
 >
 >**概率母函数：**
->$$G(z, t) = \mathbb{E}(z^{N(t)}) = \sum_{k=0}^{\infty} z^k P(N(t) = k)$$
->$$\begin{aligned}
+>$$
+>G(z, t) = \mathbb{E}(z^{N(t)}) = \sum_{k=0}^{\infty} z^k P(N(t) = k)
+>$$
+>$$
+>\begin{aligned}
 >G(z, t+\Delta t) - G(z, t) &= \mathbb{E}(z^{N(t+\Delta t)}) - \mathbb{E}(z^{N(t)}) \\
 >&= \mathbb{E}(z^{N(t+\Delta t)} - z^{N(t)}) \\
 >&= \mathbb{E}(z^{N(t)}) \cdot \mathbb{E}(z^{N(t+\Delta t)-N(t)} - 1) \\
@@ -192,20 +229,29 @@ $$P(N(t) = k) = \frac{(\lambda t)^k}{k!} e^{-\lambda t}$$
 >&= G(z, t)\left(\sum_{k=0}^{\infty} z^k P(N(\Delta t)-N(0)=k) - 1\right) \\
 >&= G(z, t)\left(P(N(\Delta t)=0) + z^1 P(N(\Delta t)=1) + \sum_{k=2}^{\infty} z^k P(N(\Delta t)=k) - 1\right) \\
 >&= G(z, t)\left(1 - \lambda \Delta t + z\lambda \Delta t + o(\Delta t) - 1\right)
->\end{aligned}$$
+>\end{aligned}
+>$$
 >
 >
 > (构造出 $\frac{\partial G(z, t)}{\partial t}$ 即可)
 > 故
-$$\frac{\partial G(z, t)}{\partial t} = G(z, t) \cdot \lambda(z - 1)$$
+$$
+\frac{\partial G(z, t)}{\partial t} = G(z, t) \cdot \lambda(z - 1)
+$$
 >
 > 解微分方程并代入 $G(z, 0) = \mathbb{E}(z^{N(0)}) = 1$，得
-> $$G(z, t) = e^{\lambda t(z-1)} = e^{-\lambda t} \sum_>{k=0}^{\infty} \frac{(\lambda t)^k}{k!} z^k$$
+> $$
+> G(z, t) = e^{\lambda t(z-1)} = e^{-\lambda t} \sum_>{k=0}^{\infty} \frac{(\lambda t)^k}{k!} z^k
+> $$
 >
 > 故 $P(N(t) = k) = \frac{(\lambda t)^k}{k!} e^>{-\lambda t}$。
 
 **2、第 $n$ 次事件到达时刻 $S_n$ 服从 $\Gamma$ 分布：**
-$$f_{S_n}(t) = \frac{\lambda(\lambda t)^{n-1}}{(n-1)!} e^{-\lambda t}, \quad t \ge 0$$
+$$
+f_{S_n}(t) = \frac{\lambda(\lambda t)^{n-1}}{(n-1)!} e^{-\lambda t}, \quad t \ge 0
+$$
 
 > $\Gamma$ 分布：
-> $$\lambda \frac{(\lambda t)^{\alpha-1}}{\Gamma(\alpha)} e^{-\lambda t}, \qquad 2\ \text{params}: \begin{cases} \alpha \\ \lambda \end{cases}$$
+> $$
+> \lambda \frac{(\lambda t)^{\alpha-1}}{\Gamma(\alpha)} e^{-\lambda t}, \qquad 2\ \text{params}: \begin{cases} \alpha \\ \lambda \end{cases}
+> $$
