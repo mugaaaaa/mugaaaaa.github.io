@@ -535,13 +535,22 @@ img {
   margin: 0 0 0 1.6rem;
 }
 
+.prose-content-vertical-page > :is(.vertical-text, .kanbun) {
+  margin-block: 0 1.6rem;
+}
+
 .prose-content-vertical-page h1,
 .prose-content-vertical-page h2,
 .prose-content-vertical-page h3 {
   border-top: 0;
-  border-left: 1px solid var(--line);
-  margin: 0 0 0 2rem;
-  padding: 0 0 0 1rem;
+  margin: 0;
+  margin-block-end: 1rem;
+  padding: 0;
+}
+
+.prose-content-vertical-page > * + :is(h1, h2, h3) {
+  border-block-start: 1px solid var(--line);
+  padding-block-start: 1rem;
 }
 
 .prose-content-vertical-page p:has(> img:only-child) {
