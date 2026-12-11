@@ -12,6 +12,7 @@
   "dependencies": {
     "@astrojs/react": "^5.0.4",
     "@tailwindcss/vite": "^4.1.0",
+    "@viz-js/viz": "^3.28.0",
     "astro": "^6.3.1",
     "katex": "^0.16.45",
     "mermaid": "^11.15.0",

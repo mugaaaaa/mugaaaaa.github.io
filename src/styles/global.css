@@ -410,10 +410,9 @@ img {
   background: rgba(255, 248, 236, 0.2);
 }
 
-.prose-content .mermaid-diagram {
+.prose-content [data-diagram] {
   display: block;
-  margin-top: 1rem;
-  margin-bottom: 1rem;
+  margin-block: 1rem;
   max-width: 100%;
   overflow-x: auto;
   border: 1px solid var(--line);
@@ -422,20 +421,24 @@ img {
   padding: 1rem;
 }
 
-.prose-content .mermaid-diagram svg {
+.prose-content [data-diagram] svg {
   display: block;
   height: auto;
   margin: 0 auto;
   max-width: none;
 }
 
-.prose-content .mermaid-diagram-error {
-  border-color: var(--red);
-  padding: 0;
+.prose-content [data-diagram] > pre {
+  margin: 0;
 }
 
-.prose-content .mermaid-diagram-error pre {
-  margin: 0;
+.prose-content [data-diagram-state="error"] {
+  border-color: var(--red);
+}
+
+.prose-content .diagram-render-error {
+  margin: 0 0 0.75rem;
+  color: var(--ink);
 }
 
 .prose-content .katex-display {
@@ -563,7 +566,7 @@ img {
   writing-mode: horizontal-tb;
 }
 
-.prose-content-vertical-page .mermaid-diagram {
+.prose-content-vertical-page [data-diagram] {
   max-width: min(52rem, calc(100vw - 3rem));
   writing-mode: horizontal-tb;
 }
