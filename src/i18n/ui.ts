@@ -110,6 +110,7 @@ export const ui = {
       noOutline: '这篇文章还没有二级目录',
       copyCode: 'Copy',
       copiedCode: 'Copied',
+      diagramError: '图表渲染失败，以下为源码。',
     },
     filter: {
       label: 'Filter',
@@ -214,6 +215,7 @@ export const ui = {
       noOutline: 'This article has no level-two outline yet',
       copyCode: 'Copy',
       copiedCode: 'Copied',
+      diagramError: 'Unable to render the diagram. The source is shown below.',
     },
     filter: {
       label: 'Filter',
@@ -318,6 +320,7 @@ export const ui = {
       noOutline: 'この文章にはまだ二級見出しがありません',
       copyCode: 'Copy',
       copiedCode: 'Copied',
+      diagramError: '図を表示できませんでした。以下にソースを表示します。',
     },
     filter: {
       label: 'Filter',
