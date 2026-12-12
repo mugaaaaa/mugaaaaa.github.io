@@ -6,6 +6,7 @@ tags: [Linguists, Calligraphy, Handwriting]
 category: linguists
 draft: false
 lang: zh_CN
+layout: vertical
 ---
 
 # 中文
