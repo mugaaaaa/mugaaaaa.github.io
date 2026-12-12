@@ -76,3 +76,61 @@ export const handleVerticalKeyboardScroll = (event: KeyboardEvent) => {
     behavior: 'smooth',
   });
 };
+
+export type PostLayout = 'standard' | 'vertical';
+
+export const POST_LAYOUT_EVENT = 'post-layout-change';
+
+// [selector, classes when vertical, classes when standard]
+const postLayoutClasses: Array<[string, string[], string[]]> = [
+  ['[data-post-layout-root]', ['vertical-post-root'], ['overflow-x-hidden']],
+  ['[data-post-layout-main]', ['vertical-page-main'], []],
+  ['[data-post-layout-shell]', ['vertical-page-shell'], []],
+  ['[data-post-layout-article]', ['vertical-article-shell'], ['px-5', 'py-8', 'md:px-8', 'md:py-10']],
+  ['[data-post-layout-prose]', ['prose-content-vertical-page'], []],
+];
+
+const isPostLayout = (value: unknown): value is PostLayout => value === 'standard' || value === 'vertical';
+
+export const getPostLayout = (): PostLayout | null => {
+  const value = document.querySelector<HTMLElement>('[data-post-layout-root]')?.dataset.postLayout;
+  return isPostLayout(value) ? value : null;
+};
+
+export const setPostLayout = (layout: PostLayout) => {
+  const root = document.querySelector<HTMLElement>('[data-post-layout-root]');
+  if (!root || root.dataset.postLayout === layout) return;
+
+  const vertical = layout === 'vertical';
+  for (const [selector, verticalClasses, standardClasses] of postLayoutClasses) {
+    document.querySelectorAll<HTMLElement>(selector).forEach((element) => {
+      element.classList.remove(...(vertical ? standardClasses : verticalClasses));
+      element.classList.add(...(vertical ? verticalClasses : standardClasses));
+    });
+  }
+
+  root.dataset.postLayout = layout;
+  document.querySelectorAll<HTMLButtonElement>('[data-post-layout-option]').forEach((button) => {
+    button.setAttribute('aria-pressed', String(button.dataset.postLayoutOption === layout));
+  });
+
+  // Keep the reader at the start of the article body instead of a stale offset from the other layout.
+  const main = document.querySelector<HTMLElement>('[data-post-layout-main]');
+  if (main) {
+    main.scrollLeft = 0;
+    const mainTop = main.getBoundingClientRect().top + window.scrollY;
+    if (window.scrollY > mainTop) window.scrollTo({ top: mainTop });
+  }
+
+  window.dispatchEvent(new CustomEvent<PostLayout>(POST_LAYOUT_EVENT, { detail: layout }));
+};
+
+export const handlePostLayoutToggle = (event: MouseEvent) => {
+  const button = event.target instanceof Element
+    ? event.target.closest<HTMLButtonElement>('[data-post-layout-option]')
+    : null;
+  const layout = button?.dataset.postLayoutOption;
+  if (!isPostLayout(layout)) return;
+
+  setPostLayout(layout);
+};

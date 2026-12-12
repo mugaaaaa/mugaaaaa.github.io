@@ -111,6 +111,9 @@ export const ui = {
       copyCode: 'Copy',
       copiedCode: 'Copied',
       diagramError: '图表渲染失败，以下为源码。',
+      layout: '排版',
+      layoutStandard: '横排',
+      layoutVertical: '直排',
     },
     filter: {
       label: 'Filter',
@@ -216,6 +219,9 @@ export const ui = {
       copyCode: 'Copy',
       copiedCode: 'Copied',
       diagramError: 'Unable to render the diagram. The source is shown below.',
+      layout: 'Layout',
+      layoutStandard: 'Horizontal',
+      layoutVertical: 'Vertical',
     },
     filter: {
       label: 'Filter',
@@ -321,6 +327,9 @@ export const ui = {
       copyCode: 'Copy',
       copiedCode: 'Copied',
       diagramError: '図を表示できませんでした。以下にソースを表示します。',
+      layout: '組方向',
+      layoutStandard: '横書き',
+      layoutVertical: '縦書き',
     },
     filter: {
       label: 'Filter',

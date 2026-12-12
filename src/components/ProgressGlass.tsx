@@ -8,12 +8,20 @@ type ProgressSection = {
   depth?: number;
 };
 
+type ReadingLayout = 'standard' | 'vertical';
+
+// Kept in sync with POST_LAYOUT_EVENT in lib/article-interactions.ts.
+const POST_LAYOUT_EVENT = 'post-layout-change';
+const VERTICAL_SCROLLER_SELECTOR = '.vertical-page-main';
+
 type ProgressGlassProps = {
   title?: string;
   sections?: ProgressSection[];
   details?: Array<{ label: string; value: string }>;
   links?: Array<{ label: string; href: string }>;
   glassTintAlpha?: number;
+  /** Initial reading layout; later switches arrive via POST_LAYOUT_EVENT. */
+  layout?: ReadingLayout;
 };
 
 const defaultSections: ProgressSection[] = [
@@ -29,7 +37,10 @@ export default function ProgressGlass({
   details = [],
   links = [],
   glassTintAlpha,
+  layout: initialLayout = 'standard',
 }: ProgressGlassProps) {
+  const [layout, setLayout] = useState<ReadingLayout>(initialLayout);
+  const vertical = layout === 'vertical';
   const normalizedSections = useMemo(
     () => sections.map((section) => ({ ...section, depth: section.depth ?? 0 })),
     [sections],
@@ -120,18 +131,47 @@ export default function ProgressGlass({
   }, [normalizedSections]);
 
   useEffect(() => {
+    const onLayoutChange = (event: Event) => {
+      const next = (event as CustomEvent<unknown>).detail;
+      if (next === 'standard' || next === 'vertical') setLayout(next);
+    };
+
+    window.addEventListener(POST_LAYOUT_EVENT, onLayoutChange);
+    return () => window.removeEventListener(POST_LAYOUT_EVENT, onLayoutChange);
+  }, []);
+
+  useEffect(() => {
+    // Vertical (縦書き) posts read right-to-left inside a horizontal scroller, so both the
+    // percentage and the active heading follow that scroller instead of the window.
+    const scroller = vertical
+      ? document.querySelector<HTMLElement>(VERTICAL_SCROLLER_SELECTOR)
+      : null;
+
     const update = () => {
-      const documentHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const nextProgress = documentHeight > 0 ? window.scrollY / documentHeight : 0;
-      setProgress(Math.min(100, Math.max(0, Math.round(nextProgress * 100))));
+      if (scroller) {
+        const scrollRange = scroller.scrollWidth - scroller.clientWidth;
+        // The scroller is direction: rtl, so scrollLeft runs from 0 towards -scrollRange.
+        const nextProgress = scrollRange > 0 ? Math.abs(scroller.scrollLeft) / scrollRange : 0;
+        setProgress(Math.min(100, Math.max(0, Math.round(nextProgress * 100))));
+      } else {
+        const documentHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const nextProgress = documentHeight > 0 ? window.scrollY / documentHeight : 0;
+        setProgress(Math.min(100, Math.max(0, Math.round(nextProgress * 100))));
+      }
 
       const threshold = window.innerHeight * 0.42;
+      const scrollerRect = scroller?.getBoundingClientRect();
+      const scrollerReached = scrollerRect ? scrollerRect.top <= threshold : false;
       let current = normalizedSections[0];
       for (const section of normalizedSections) {
         const element = document.getElementById(section.id);
-        if (element && element.getBoundingClientRect().top <= threshold) {
-          current = section;
-        }
+        if (!element) continue;
+
+        const rect = element.getBoundingClientRect();
+        const reached = scroller && scrollerRect && element !== scroller && scroller.contains(element)
+          ? scrollerReached && scrollerRect.right - rect.right <= scrollerRect.width * 0.3
+          : rect.top <= threshold;
+        if (reached) current = section;
       }
 
       setActiveId(current?.id ?? '');
@@ -139,13 +179,15 @@ export default function ProgressGlass({
 
     update();
     window.addEventListener('scroll', update, { passive: true });
+    scroller?.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
 
     return () => {
       window.removeEventListener('scroll', update);
+      scroller?.removeEventListener('scroll', update);
       window.removeEventListener('resize', update);
     };
-  }, [normalizedSections]);
+  }, [normalizedSections, vertical]);
 
   return (
     <LiquidGlass
@@ -166,7 +208,7 @@ export default function ProgressGlass({
       <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-stone-950/12">
         <div
           className="h-full rounded-full bg-stone-950 transition-[width] duration-200"
-          style={{ width: `${progress}%` }}
+          style={{ width: `${progress}%`, marginLeft: vertical ? 'auto' : undefined }}
         />
       </div>
 

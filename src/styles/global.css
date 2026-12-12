@@ -205,6 +205,31 @@ img {
   overflow-x: auto;
 }
 
+.post-layout-toggle {
+  border: 1px solid rgb(255 255 255 / 0.45);
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+}
+
+.post-layout-toggle button {
+  color: rgb(255 255 255 / 0.78);
+  font-size: 0.75rem;
+  font-weight: 900;
+  line-height: 1;
+  padding: 0.3rem 0.6rem;
+  transition: background-color 150ms, color 150ms;
+}
+
+.post-layout-toggle button:hover {
+  color: #fff;
+}
+
+.post-layout-toggle button[aria-pressed='true'] {
+  background: #fff;
+  color: #050505;
+}
+
 .vertical-page-main {
   --vertical-frame-width: min(72rem, calc(100vw - 2.5rem));
   --vertical-frame-height: calc(100svh - 7rem);

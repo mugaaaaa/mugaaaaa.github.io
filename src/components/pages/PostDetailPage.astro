@@ -47,7 +47,12 @@ const articleGlassTintAlpha = 0.7;
     <ThemeStyle surface="article" />
   </head>
   <body>
-    <div id="top" class:list={['paper-grid min-h-screen', isVerticalLayout ? 'vertical-post-root' : 'overflow-x-hidden']}>
+    <div
+      id="top"
+      data-post-layout-root
+      data-post-layout={post.data.layout}
+      class:list={['paper-grid min-h-screen', isVerticalLayout ? 'vertical-post-root' : 'overflow-x-hidden']}
+    >
       <FloatingGlass locale={locale} currentPath={currentPath} glassTintAlpha={articleGlassTintAlpha} client:load />
       <MobileGlassDock locale={locale} glassTintAlpha={articleGlassTintAlpha} client:load />
       <CommandPalette posts={searchItems} locale={locale} glassTintAlpha={articleGlassTintAlpha} client:load />
@@ -55,6 +60,7 @@ const articleGlassTintAlpha = 0.7;
         title={t.postDetail.reading}
         sections={progressSections}
         glassTintAlpha={articleGlassTintAlpha}
+        layout={post.data.layout}
         details={[
           { label: t.common.date, value: formatDate(post.data.published, locale) },
           { label: t.common.read, value: `${readingTime(post)} ${t.common.min.toLowerCase()}` },
@@ -80,9 +86,21 @@ const articleGlassTintAlpha = 0.7;
         <div class="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-black/64 to-transparent"></div>
 
         <div class="mx-auto flex min-h-[72svh] max-w-6xl flex-col justify-end px-5 pb-10 pt-28 md:px-8 lg:px-10 lg:pr-48">
-          <a href={localizedPath(locale, '/posts/')} class="post-back-link mb-6 inline-flex w-fit items-center border border-white/45 bg-white px-3 py-1.5 text-xs font-black uppercase leading-none">
-            {t.postDetail.backToPosts}
-          </a>
+          <div class="mb-6 flex flex-wrap items-center gap-3">
+            <a href={localizedPath(locale, '/posts/')} class="post-back-link inline-flex w-fit items-center border border-white/45 bg-white px-3 py-1.5 text-xs font-black uppercase leading-none">
+              {t.postDetail.backToPosts}
+            </a>
+            <div class="post-layout-toggle" role="group" aria-label={t.postDetail.layout}>
+              {([
+                ['standard', t.postDetail.layoutStandard],
+                ['vertical', t.postDetail.layoutVertical],
+              ] as const).map(([layout, label]) => (
+                <button type="button" data-post-layout-option={layout} aria-pressed={String(post.data.layout === layout)}>
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
           <p class="mb-4 text-sm font-black uppercase tracking-[0.16em] text-white/72">
             {post.data.category ?? t.common.note} / {formatDate(post.data.published, locale)} / {t.common.minutesRead(readingTime(post))}
           </p>
@@ -97,13 +115,13 @@ const articleGlassTintAlpha = 0.7;
         </div>
       </header>
 
-      <main id="article-body" class:list={['px-5 py-14 md:px-8 lg:px-10', isVerticalLayout && 'vertical-page-main']}>
-        <div class:list={[
+      <main id="article-body" data-post-layout-main class:list={['px-5 py-14 md:px-8 lg:px-10', isVerticalLayout && 'vertical-page-main']}>
+        <div data-post-layout-shell class:list={[
           isVerticalLayout
             ? 'vertical-page-shell mx-auto max-w-6xl'
             : 'mx-auto max-w-6xl',
         ]}>
-          <article class:list={[
+          <article data-post-layout-article class:list={[
             'article-shell border border-stone-300 bg-[var(--surface)]',
             isVerticalLayout ? 'vertical-article-shell' : 'px-5 py-8 md:px-8 md:py-10',
           ]}>
@@ -115,6 +133,7 @@ const articleGlassTintAlpha = 0.7;
               ))}
             </div>
             <div
+              data-post-layout-prose
               class:list={['prose-content', isVerticalLayout && 'prose-content-vertical-page']}
               data-copy-code-label={t.postDetail.copyCode}
               data-copied-code-label={t.postDetail.copiedCode}
@@ -128,7 +147,11 @@ const articleGlassTintAlpha = 0.7;
     </div>
     <script>
       import { enhanceArticleDiagrams } from '../../lib/article-diagrams';
-      import { enhanceArticleCode, handleVerticalKeyboardScroll } from '../../lib/article-interactions';
+      import {
+        enhanceArticleCode,
+        handlePostLayoutToggle,
+        handleVerticalKeyboardScroll,
+      } from '../../lib/article-interactions';
 
       const enhance = () => {
         document.querySelectorAll<HTMLElement>('.prose-content').forEach((article) => {
@@ -140,6 +163,7 @@ const articleGlassTintAlpha = 0.7;
       enhance();
       document.addEventListener('astro:page-load', enhance);
       document.addEventListener('keydown', handleVerticalKeyboardScroll);
+      document.addEventListener('click', handlePostLayoutToggle);
     </script>
   </body>
 </html>
