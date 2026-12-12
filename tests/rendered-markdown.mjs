@@ -32,6 +32,6 @@ test('production pages include diagram fallback source and static annotations', 
   ]);
   assert.match(ring, /data-diagram="mermaid"><pre><code>graph TD/);
   assert.match(vertical, /<ruby>色<rt>いろ<\/rt><\/ruby>/);
-  assert.match(vertical, /<div class="kanbun kanbun-source"><p><span class="kanbun-unit/);
+  assert.match(vertical, /<div class="kanbun kanbun-source" lang="ja"><p><span class="kanbun-unit/);
   assert.match(vertical, /kanbun-saidoku-furigana">ごと<\/span>/);
 });

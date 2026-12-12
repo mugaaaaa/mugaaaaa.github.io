@@ -14,7 +14,7 @@ const transformKanbunCodeBlocks = (node) => {
         .join('');
       return {
         type: 'html',
-        value: `<div class="kanbun kanbun-source">${body}</div>`,
+        value: `<div class="kanbun kanbun-source" lang="ja">${body}</div>`,
       };
     }
 

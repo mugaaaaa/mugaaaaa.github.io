@@ -13,6 +13,9 @@
   --body-font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
     "DengXian", "PingFang SC", "Hiragino Sans GB", "Yu Gothic", "Noto Sans CJK SC",
     "Microsoft YaHei", sans-serif;
+  /* Japanese Mincho for kanbun: Japanese glyph forms (鄕, 獸) and the look of printed kunten. */
+  --kanbun-font: "Hiragino Mincho ProN", "Yu Mincho", YuMincho, "Noto Serif JP", "Noto Serif CJK JP",
+    "Source Han Serif JP", "Noto Serif CJK SC", "Songti SC", serif;
 }
 
 * {
@@ -539,6 +542,8 @@ img {
 
 .prose-content .kanbun {
   font-weight: 850;
+  margin-left: auto;
+  margin-right: auto;
   text-orientation: upright;
 }
 
@@ -653,17 +658,31 @@ img {
   }
 }
 
+/*
+ * Kanbun geometry, in em of the base character. The block is vertical-rl, so the
+ * unit grid's columns run top to bottom and its rows run right to left:
+ *
+ *   rows:    [right reading 0.6] [character 1] [kaeri overhang 0.1] [left reading 0.5]
+ *   columns: [character 1] [tail >= 0.72, grows with long readings]
+ *
+ * Readings and okurigana sit on the right, okurigana starting at the lower half of
+ * the character; kaeriten sit in the gap below it, straddling its left edge.
+ */
 .prose-content .kanbun-source {
-  font-family: var(--body-font);
-  font-weight: 850;
+  --kanbun-note-size: 0.48em;
+  --kanbun-mark-size: 0.5em;
+  --kanbun-okuri-color: color-mix(in srgb, var(--ink) 82%, transparent);
+  --kanbun-reading-color: var(--muted);
+  font-family: var(--kanbun-font);
+  font-size: 1.45em;
+  font-weight: 600;
+  line-height: 2.3;
 }
 
 .prose-content .kanbun-source .kanbun-unit {
   display: inline-grid;
-  font-family: var(--body-font);
-  font-weight: 900;
-  grid-template-columns: 0.48em 0.48em 0.16em 0.88em;
-  grid-template-rows: 0.54em 1em 0.46em;
+  grid-template-columns: 1em minmax(0.72em, auto);
+  grid-template-rows: 0.6em 1em 0.1em 0.5em;
   line-height: 1;
   margin: 0 0.04em;
   text-orientation: upright;
@@ -672,123 +691,126 @@ img {
 
 .prose-content .kanbun-source .kanbun-base {
   display: block;
-  grid-column: 1 / 3;
+  grid-column: 1;
   grid-row: 2;
   text-align: center;
 }
 
-.prose-content .kanbun-source .kanbun-furigana,
-.prose-content .kanbun-source .kanbun-okuri,
-.prose-content .kanbun-source .kanbun-kaeri {
-  font-family: var(--body-font);
-  font-size: 0.5em;
-  font-weight: 900;
+.prose-content .kanbun-source :is(.kanbun-right, .kanbun-saidoku) {
+  align-self: center;
+  display: block;
+  font-size: var(--kanbun-note-size);
+  font-weight: 400;
+  grid-column: 1 / 3;
   height: max-content;
+  justify-self: start;
   line-height: 1;
   text-orientation: upright;
   white-space: nowrap;
   writing-mode: vertical-rl;
 }
 
-.prose-content .kanbun-source .kanbun-furigana {
-  color: var(--muted);
-  grid-column: 1 / 4;
+.prose-content .kanbun-source .kanbun-right {
   grid-row: 1;
-  justify-self: center;
 }
 
-.prose-content .kanbun-source .kanbun-okuri {
-  color: var(--muted);
-  grid-column: 2 / 5;
-  grid-row: 1;
-  justify-self: start;
+/* A breath before the next character's annotations when a long run fills the tail. */
+.prose-content .kanbun-source :is(.kanbun-right, .kanbun-saidoku)::after {
+  content: "";
+  display: inline-block;
+  height: 0.3em;
 }
 
-.prose-content .kanbun-source .has-furigana .kanbun-okuri {
-  grid-column: 4;
+.prose-content .kanbun-source .kanbun-saidoku {
+  grid-row: 4;
+}
+
+.prose-content .kanbun-source :is(.kanbun-furigana, .kanbun-saidoku-furigana) {
+  color: var(--kanbun-reading-color);
+  display: inline-block;
+  min-height: calc(1em / 0.48);
+  text-align: center;
+}
+
+.prose-content .kanbun-source :is(.kanbun-okuri, .kanbun-saidoku-okuri) {
+  color: var(--kanbun-okuri-color);
+}
+
+.prose-content .kanbun-source :is(.kanbun-okuri, .kanbun-saidoku-okuri):first-child {
+  padding-top: calc(0.5em / 0.48);
+}
+
+/* The last character of a word with a shared reading starts its okurigana below the
+   character, clear of the reading (which is centred on the whole word). */
+.prose-content .kanbun-source .has-word-furigana .kanbun-okuri:first-child {
+  padding-top: calc(1em / 0.48);
 }
 
 .prose-content .kanbun-source .kanbun-kaeri {
   align-self: end;
   color: var(--red);
-  display: inline-flex;
+  display: flex;
   flex-direction: column;
-  gap: 0;
-  grid-column: 3 / 5;
-  grid-row: 2;
+  font-size: var(--kanbun-mark-size);
+  font-weight: 600;
+  grid-column: 2;
+  grid-row: 2 / 4;
+  height: max-content;
   justify-self: start;
+  line-height: 1;
+  margin-top: calc(0.1em / 0.5);
+  text-orientation: upright;
+  white-space: nowrap;
   writing-mode: horizontal-tb;
   z-index: 1;
 }
 
 .prose-content .kanbun-source .kanbun-kaeri-char {
   display: block;
-  line-height: 1.05;
-  text-orientation: upright;
-  writing-mode: horizontal-tb;
+  text-align: center;
 }
 
 .prose-content .kanbun-source .kanbun-kaeri-char + .kanbun-kaeri-char {
-  margin-top: -0.60em;
+  margin-top: -0.15em;
 }
 
-.prose-content .kanbun-source .kanbun-saidoku {
-  align-self: start;
-  color: var(--muted);
-  display: inline-flex;
-  font-family: var(--body-font);
-  font-size: 0.5em;
-  font-weight: 900;
-  gap: 0.08em;
-  grid-column: 1 / 5;
-  grid-row: 3;
-  height: max-content;
-  justify-self: center;
-  line-height: 1;
-  text-orientation: upright;
-  white-space: nowrap;
-  writing-mode: vertical-rl;
-}
-
-.prose-content .kanbun-source .kanbun-saidoku-okuri {
-  color: var(--ink);
-}
-
+/* Between the units of a word: a zero-height box as wide as a unit, holding the
+   connecting hyphen and the word's shared reading. Unit pitch is 1.72em, so the
+   word's centre is 0.36em above this box. */
 .prose-content .kanbun-source .kanbun-word-middle {
   display: inline-block;
   height: 0;
   line-height: 1;
-  margin: 0;
+  margin: 0 0.04em;
   pointer-events: none;
   position: relative;
   text-orientation: upright;
   vertical-align: middle;
-  width: 2em;
+  width: 2.2em;
   z-index: 2;
 }
 
 .prose-content .kanbun-source .kanbun-word-middle-connector {
-  background: var(--ink);
+  background: var(--kanbun-okuri-color);
   display: block;
-  height: 0.5em;
-  left: 0.96em;
+  height: 0.52em;
+  left: 50%;
   position: absolute;
-  top: -0.70em;
+  top: -0.62em;
   transform: translateX(-50%);
-  width: 0.08em;
+  width: 0.045em;
 }
 
 .prose-content .kanbun-source .kanbun-word-middle-furigana {
-  color: var(--muted);
-  font-family: var(--body-font);
-  font-size: 0.5em;
-  font-weight: 900;
+  color: var(--kanbun-reading-color);
+  font-size: var(--kanbun-note-size);
+  font-weight: 400;
   height: max-content;
   line-height: 1;
   position: absolute;
-  right: 0.08em;
+  right: calc(0.06em / 0.48);
   text-orientation: upright;
-  top: -1.00em;
+  top: calc(-0.36em / 0.48);
   transform: translateY(-50%);
   white-space: nowrap;
   writing-mode: vertical-rl;

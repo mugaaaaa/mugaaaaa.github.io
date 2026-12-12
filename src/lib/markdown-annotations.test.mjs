@@ -31,7 +31,7 @@ test('kanbun annotations and malformed text are visible in static HTML', async (
 
   assert.match(code, /kanbun-base">所<\/span><span class="kanbun-kaeri"><span class="kanbun-kaeri-char">三/);
   assert.match(code, /kanbun-word-middle-furigana">ゆゑん<\/span>/);
-  assert.match(code, /kanbun-base">習<\/span><span class="kanbun-okuri">フ<\/span><span class="kanbun-kaeri"><span class="kanbun-kaeri-char">レ/);
+  assert.match(code, /kanbun-base">習<\/span><span class="kanbun-right"><span class="kanbun-okuri">フ<\/span><\/span><span class="kanbun-kaeri"><span class="kanbun-kaeri-char">レ/);
   assert.match(code, /kanbun-saidoku-furigana">ごと<\/span><span class="kanbun-saidoku-okuri">キ<\/span>/);
   const text = code.replace(/<[^>]+>/g, '');
   assert.match(text, /\[返\]&#x26;&#x3C;事\(未閉/);

@@ -122,7 +122,7 @@ const parseKanbun = (source) => {
 const span = (className, html) => `<span class="${className}">${html}</span>`;
 const mark = (name, value) => value ? span(`kanbun-${name}`, escapeHtml(value)) : '';
 
-const renderUnit = ({ base, furigana, okuri, kaeri, saidokuFurigana, saidokuOkuri }) => {
+const renderUnit = ({ base, furigana, okuri, kaeri, saidokuFurigana, saidokuOkuri, wordFurigana = false }) => {
   const className = [
     'kanbun-unit',
     furigana && 'has-furigana',
@@ -130,13 +130,15 @@ const renderUnit = ({ base, furigana, okuri, kaeri, saidokuFurigana, saidokuOkur
     kaeri && 'has-kaeri',
     (saidokuFurigana || saidokuOkuri) && 'has-saidoku',
     saidokuOkuri && 'has-saidoku-okuri',
+    wordFurigana && 'has-word-furigana',
   ].filter(Boolean).join(' ');
-  const marks = [
-    span('kanbun-base', escapeHtml(base)),
-    mark('furigana', furigana),
-    mark('okuri', okuri),
-  ];
+  const marks = [span('kanbun-base', escapeHtml(base))];
 
+  // Furigana and okurigana share the right-hand side as one vertical run, so a long
+  // reading pushes the next character down instead of overlapping its annotations.
+  if (furigana || okuri) {
+    marks.push(span('kanbun-right', mark('furigana', furigana) + mark('okuri', okuri)));
+  }
   if (kaeri) {
     marks.push(span('kanbun-kaeri', Array.from(kaeri, (char) => mark('kaeri-char', char)).join('')));
   }
@@ -173,6 +175,7 @@ const renderWord = ({ parts, lastBase, furigana, okuri, kaeri, saidokuFurigana, 
       okuri: isLast ? okuri : '',
       saidokuFurigana: isLast ? saidokuFurigana : '',
       saidokuOkuri: isLast ? saidokuOkuri : '',
+      wordFurigana: isLast && Boolean(furigana),
     });
     return !connector && part === noteAt && furigana ? unit + renderMiddleNote(furigana, false) : unit;
   }).join('');
