@@ -38,7 +38,7 @@ export const glassPresets = {
   },
   // FloatingGlass — left vertical rail (desktop); cast toward the page
   sideRail: {
-    chroma: 0.34, blur: 2.2, saturate: 150, tintColor: TINT, tintAlpha: 0.3,
+    chroma: 0.34, blur: 0.4, saturate: 150, tintColor: TINT, tintAlpha: 0.3,
     shadow: '12px 28px 96px -24px rgba(10, 10, 10, 0.9)',
   },
   // FloatingGlass — language + mobile dropdown popovers
@@ -53,7 +53,7 @@ export const glassPresets = {
   },
   // NowQueueGlass — bottom-right "now drafting" card
   nowQueue: {
-    chroma: 0.38, blur: 0.4, saturate: 220, tintColor: TINT, tintAlpha: 0.3,
+    chroma: 0.38, blur: 2.2, saturate: 220, tintColor: TINT, tintAlpha: 0.3,
     shadow: '0 38px 110px -38px rgba(0, 0, 0, 0.9)',
   },
   // PostFilterGlass — sticky tag-filter bar
