@@ -1,0 +1,28 @@
+<svg width="420" height="420" viewBox="0 0 420 420" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker>
+    <style>
+      text{font-family:"Inter","PingFang SC","Noto Sans SC",sans-serif;fill:#14532d;font-size:14px}
+      .b{fill:#fff;stroke:#15803d;stroke-width:1.5}
+      .e{stroke:#15803d;stroke-width:1.5;fill:none;marker-end:url(#a)}
+      .i{font-style:italic}
+    </style>
+  </defs>
+  <rect width="420" height="420" rx="8" fill="#f8fafc"/>
+  <text x="260" y="34" text-anchor="middle">scene label <tspan class="i">s</tspan><tspan font-size="10" dy="3">i</tspan></text>
+  <path class="e" d="M260,42 V62"/>
+  <rect class="b" x="200" y="64" width="120" height="30" rx="6"/><text x="260" y="84" text-anchor="middle">选 prompt</text>
+  <path class="e" d="M260,94 V120"/>
+  <text x="90" y="84" text-anchor="middle">image <tspan class="i">x</tspan><tspan font-size="10" dy="3">i</tspan></text>
+  <path class="e" d="M100,94 L196,136"/>
+  <rect class="b" x="200" y="122" width="120" height="30" rx="6"/><text x="260" y="142" text-anchor="middle">ViT</text>
+  <path class="e" d="M260,152 V176"/>
+  <rect class="b" x="185" y="178" width="150" height="30" rx="6"/><text x="260" y="198" text-anchor="middle">ReID feature <tspan class="i">f</tspan><tspan font-size="10" dy="3">i</tspan></text>
+  <path class="e" d="M240,208 V236"/><path class="e" d="M300,208 L350,236"/>
+  <rect class="b" x="180" y="238" width="120" height="30" rx="6"/><text x="240" y="258" text-anchor="middle">ID classifier</text>
+  <text x="360" y="258" text-anchor="middle">Triplet loss</text>
+  <path class="e" d="M240,268 V292"/>
+  <text x="240" y="312" text-anchor="middle">预测 ID</text>
+  <path class="e" d="M240,320 V344"/>
+  <text x="240" y="364" text-anchor="middle" font-weight="600">CE</text>
+</svg>

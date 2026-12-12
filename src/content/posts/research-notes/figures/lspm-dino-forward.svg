@@ -1,0 +1,42 @@
+<svg width="560" height="560" viewBox="0 0 560 560" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker>
+    <style>
+      text{white-space:pre;font-family:"Inter","PingFang SC","Noto Sans SC",sans-serif;fill:#14532d;font-size:14px}
+      .r{fill:#b91c1c}
+      .i{font-family:"Latin Modern Math","STIX Two Text","Times New Roman",serif;font-style:italic}
+      .b{fill:#fff;stroke:#15803d;stroke-width:1.5}
+      .e{stroke:#15803d;stroke-width:1.5;fill:none;marker-end:url(#a)}
+      .l{stroke:#15803d;stroke-width:1.5;fill:none}
+    </style>
+  </defs>
+  <rect width="560" height="560" rx="8" fill="#f8fafc"/>
+  <text x="280" y="32" text-anchor="middle">input: image&#160;<tspan class="i">x</tspan></text>
+  <path class="l" d="M280,40 V74 M140,74 H420"/>
+  <text x="290" y="62" font-size="12">Multi-crop Aug.</text>
+  <path class="e" d="M140,74 V96"/><path class="e" d="M420,74 V96"/>
+  <text x="140" y="114" text-anchor="middle">Global Views</text>
+  <text x="420" y="114" text-anchor="middle">Local Views</text>
+  <rect class="b" x="75" y="122" width="130" height="30" rx="6"/><text class="r i" x="140" y="142" text-anchor="middle">x₁ᵍ, x₂ᵍ</text>
+  <rect class="b" x="345" y="122" width="150" height="30" rx="6"/><text class="r i" x="420" y="142" text-anchor="middle">x₁ˡ, x₂ˡ, …, x₈ˡ</text>
+  <path class="e" d="M140,152 V192"/>
+  <path class="l" d="M180,152 V170 H400"/><path class="e" d="M400,170 V192"/>
+  <path class="e" d="M440,152 V192"/>
+  <text x="140" y="210" text-anchor="middle">Teacher ViT&#160;<tspan class="i">f</tspan><tspan font-size="10" dy="3">t</tspan></text>
+  <text x="420" y="210" text-anchor="middle">Student ViT&#160;<tspan class="i">f</tspan><tspan font-size="10" dy="3">s</tspan></text>
+  <path class="e" d="M140,218 V242"/><path class="e" d="M420,218 V242"/>
+  <text x="140" y="260" text-anchor="middle">[CLS]&#160;<tspan class="r">∈ ℝ⁷⁶⁸</tspan></text>
+  <text x="420" y="260" text-anchor="middle">[CLS]&#160;<tspan class="r">∈ ℝ⁷⁶⁸</tspan></text>
+  <path class="e" d="M140,268 V292"/><path class="e" d="M420,268 V292"/>
+  <text x="140" y="310" text-anchor="middle">proj. head&#160;<tspan class="i">h</tspan><tspan font-size="10" dy="3">t</tspan><tspan dy="-3" class="r">&#160;∈ ℝ</tspan><tspan class="r" font-size="10" dy="-6">K×768</tspan></text>
+  <text x="420" y="310" text-anchor="middle">proj. head&#160;<tspan class="i">h</tspan><tspan font-size="10" dy="3">s</tspan><tspan dy="-3" class="r">&#160;∈ ℝ</tspan><tspan class="r" font-size="10" dy="-6">K×768</tspan></text>
+  <path class="e" d="M140,318 V342"/><path class="e" d="M420,318 V342"/>
+  <text x="140" y="360" text-anchor="middle">logits&#160;<tspan class="i">z</tspan><tspan font-size="10" dy="3">t</tspan><tspan dy="-3" class="r">&#160;∈ ℝ</tspan><tspan class="r" font-size="10" dy="-6">K</tspan></text>
+  <text x="420" y="360" text-anchor="middle">logits&#160;<tspan class="i">z</tspan><tspan font-size="10" dy="3">s</tspan><tspan dy="-3" class="r">&#160;∈ ℝ</tspan><tspan class="r" font-size="10" dy="-6">K</tspan></text>
+  <path class="e" d="M140,368 V392"/><path class="e" d="M420,368 V392"/>
+  <text class="r" x="140" y="412" text-anchor="middle"><tspan class="i">p</tspan><tspan font-size="10" dy="3">t</tspan><tspan dy="-3">&#160;= softmax((</tspan><tspan class="i">z</tspan><tspan font-size="10" dy="3">t</tspan><tspan dy="-3">&#160;−&#160;</tspan><tspan class="i">c</tspan>) /&#160;<tspan class="i">τ</tspan><tspan font-size="10" dy="3">t</tspan><tspan dy="-3">)</tspan></text>
+  <text class="r" x="420" y="412" text-anchor="middle"><tspan class="i">p</tspan><tspan font-size="10" dy="3">s</tspan><tspan dy="-3">&#160;= softmax(</tspan><tspan class="i">z</tspan><tspan font-size="10" dy="3">s</tspan><tspan dy="-3">&#160;/&#160;</tspan><tspan class="i">τ</tspan><tspan font-size="10" dy="3">s</tspan><tspan dy="-3">)</tspan></text>
+  <path class="l" d="M140,424 V440 H420 V424 M280,440 V470"/>
+  <text x="292" y="462">CE</text>
+  <text class="r" x="280" y="500" text-anchor="middle"><tspan class="i">L</tspan> =&#160;<tspan class="i">H</tspan>(<tspan class="i">p</tspan><tspan font-size="10" dy="3">t</tspan><tspan dy="-3">,&#160;</tspan><tspan class="i">p</tspan><tspan font-size="10" dy="3">s</tspan><tspan dy="-3">) = −Σ</tspan><tspan font-size="10" dy="3">k=1..K</tspan><tspan dy="-3">&#160;</tspan><tspan class="i">p</tspan><tspan font-size="10" dy="3">t</tspan><tspan font-size="10" dy="-9">(k)</tspan><tspan dy="6">&#160;log&#160;</tspan><tspan class="i">p</tspan><tspan font-size="10" dy="3">s</tspan><tspan font-size="10" dy="-9">(k)</tspan></text>
+</svg>

@@ -1,0 +1,26 @@
+<svg width="520" height="300" viewBox="0 0 520 300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker>
+    <style>
+      text{white-space:pre;font-family:"Inter","PingFang SC","Noto Sans SC",sans-serif;fill:#14532d;font-size:14px}
+      .r{fill:#b91c1c}
+      .i{font-family:"Latin Modern Math","STIX Two Text","Times New Roman",serif;font-style:italic}
+      .e{stroke:#15803d;stroke-width:1.5;fill:none;marker-end:url(#a)}
+      .d{stroke:#15803d;stroke-width:1.5;fill:none;stroke-dasharray:4 4}
+    </style>
+  </defs>
+  <rect width="520" height="300" rx="8" fill="#f8fafc"/>
+  <text x="260" y="34" text-anchor="middle">Loss&#160;<tspan class="i">L</tspan> =&#160;<tspan class="i">H</tspan>(<tspan class="i">p</tspan><tspan font-size="10" dy="3">t</tspan><tspan dy="-3">,&#160;</tspan><tspan class="i">p</tspan><tspan font-size="10" dy="3">s</tspan><tspan dy="-3">)</tspan></text>
+  <path class="e" d="M230,44 V60 H130 V86"/><text x="150" y="56">BP</text>
+  <path class="d" d="M290,44 V60 H370 V80"/>
+  <path d="M362,72 L378,88 M378,72 L362,88" stroke="#dc2626" stroke-width="2"/>
+  <text class="r" x="390" y="84">teacher do not BP!</text>
+  <text x="130" y="108" text-anchor="middle">Student&#160;<tspan class="i">θ</tspan><tspan font-size="10" dy="3">s</tspan></text>
+  <text x="370" y="108" text-anchor="middle">Teacher&#160;<tspan class="i">θ</tspan><tspan font-size="10" dy="3">t</tspan></text>
+  <text class="r" x="130" y="140" text-anchor="middle"><tspan class="i">θ</tspan><tspan font-size="10" dy="3">s</tspan><tspan dy="-3">&#160;←&#160;</tspan><tspan class="i">θ</tspan><tspan font-size="10" dy="3">s</tspan><tspan dy="-3">&#160;−&#160;</tspan><tspan class="i">η</tspan>∇<tspan class="i">L</tspan></text>
+  <text class="r" x="370" y="140" text-anchor="middle">unchanged</text>
+  <path class="e" d="M130,152 V170 H362"/>
+  <path class="e" d="M370,150 V236"/>
+  <text x="382" y="208">EMA</text>
+  <text class="r" x="370" y="262" text-anchor="middle"><tspan class="i">θ</tspan><tspan font-size="10" dy="3">t</tspan><tspan dy="-3">&#160;←&#160;</tspan><tspan class="i">m θ</tspan><tspan font-size="10" dy="3">t</tspan><tspan dy="-3">&#160;+ (1 −&#160;</tspan><tspan class="i">m</tspan>)&#160;<tspan class="i">θ</tspan><tspan font-size="10" dy="3">s</tspan></text>
+</svg>

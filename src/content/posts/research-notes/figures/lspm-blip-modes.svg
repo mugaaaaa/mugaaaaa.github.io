@@ -1,0 +1,31 @@
+<svg width="600" height="330" viewBox="0 0 600 330" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker>
+    <style>
+      text{white-space:pre;font-family:"Inter","PingFang SC","Noto Sans SC",sans-serif;fill:#14532d;font-size:14px}
+      .b{fill:#fff;stroke:#15803d;stroke-width:1.5}
+      .e{stroke:#15803d;stroke-width:1.5;fill:none;marker-end:url(#a)}
+      .s{font-size:13px;fill:#334155}
+      .k{font-weight:600}
+    </style>
+  </defs>
+  <rect width="600" height="330" rx="8" fill="#f8fafc"/>
+  <text x="300" y="32" text-anchor="middle">Image&#160;<tspan font-style="italic">I</tspan></text>
+  <path class="e" d="M300,40 V58"/>
+  <rect class="b" x="230" y="60" width="140" height="30" rx="6"/><text x="300" y="80" text-anchor="middle">ViT Encoder</text>
+  <path class="e" d="M300,90 V108"/>
+  <text x="300" y="126" text-anchor="middle">image tokens&#160;<tspan font-style="italic">V</tspan></text>
+  <path stroke="#15803d" stroke-width="1.5" fill="none" d="M300,134 V146 M100,146 H500"/>
+  <path class="e" d="M100,146 V164"/><path class="e" d="M300,146 V164"/><path class="e" d="M500,146 V164"/>
+  <rect class="b" x="30" y="166" width="140" height="44" rx="6"/><text x="100" y="185" text-anchor="middle">Unimodal</text><text x="100" y="202" text-anchor="middle">Encoder</text>
+  <rect class="b" x="220" y="166" width="160" height="44" rx="6"/><text x="300" y="185" text-anchor="middle">Image-grounded</text><text x="300" y="202" text-anchor="middle">Text Encoder</text>
+  <rect class="b" x="420" y="166" width="160" height="44" rx="6"/><text x="500" y="185" text-anchor="middle">Image-grounded</text><text x="500" y="202" text-anchor="middle">Text Decoder</text>
+  <path class="e" d="M100,210 V230"/><path class="e" d="M300,210 V230"/><path class="e" d="M500,210 V230"/>
+  <text class="k" x="100" y="248" text-anchor="middle">ITC</text>
+  <text class="k" x="300" y="248" text-anchor="middle">ITM</text>
+  <text class="k" x="500" y="248" text-anchor="middle">LM</text>
+  <text class="s" x="100" y="272" text-anchor="middle">图文全局空间对齐</text>
+  <text class="s" x="300" y="272" text-anchor="middle">图文细粒度匹配</text>
+  <text class="s" x="500" y="272" text-anchor="middle">看图生文字</text>
+  <text x="300" y="312" text-anchor="middle"><tspan font-style="italic">L</tspan> =&#160;<tspan font-style="italic">L</tspan><tspan font-size="10" dy="3">ITC</tspan><tspan dy="-3">&#160;+&#160;</tspan><tspan font-style="italic">L</tspan><tspan font-size="10" dy="3">ITM</tspan><tspan dy="-3">&#160;+&#160;</tspan><tspan font-style="italic">L</tspan><tspan font-size="10" dy="3">LM</tspan></text>
+</svg>

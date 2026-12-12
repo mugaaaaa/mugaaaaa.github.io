@@ -1,0 +1,35 @@
+<svg width="360" height="470" viewBox="0 0 360 470" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+    <style>
+      text{font-family:"Inter","PingFang SC","Noto Sans SC",sans-serif;fill:#0f172a;font-size:14px}
+      .n{font-weight:600}
+      .s{fill:#475569;font-size:13px}
+      .l{stroke:#334155;stroke-width:1.5;fill:none}
+      .e{stroke:#334155;stroke-width:1.5;fill:none;marker-end:url(#a)}
+    </style>
+  </defs>
+  <rect width="360" height="470" rx="8" fill="#f8fafc"/>
+  <text class="n" x="60" y="34">SimCLR</text>
+  <path class="l" d="M85,42 V80"/><text class="s" x="95" y="66">compare</text>
+  <text class="n" x="60" y="104">MoCo</text>
+  <text class="n" x="60" y="134">BYOL</text>
+  <text class="n" x="60" y="164">SwAV</text>
+  <path class="l" d="M105,99 H140 M105,129 H140 M105,159 H140"/>
+  <path class="e" d="M140,99 V200"/>
+  <text class="s" x="160" y="104">momentum encoder</text>
+  <text class="s" x="160" y="134">teacher / student + EMA</text>
+  <text class="s" x="160" y="164">multi-crop + prototype</text>
+  <text class="n" x="140" y="222" text-anchor="middle" style="fill:#dc2626">DINO</text>
+  <path class="l" d="M140,230 V244 M90,244 H200"/>
+  <path class="e" d="M90,244 V272"/><path class="e" d="M200,244 V272"/>
+  <text class="n" x="90" y="292" text-anchor="middle">iBOT</text>
+  <text class="n" x="200" y="292" text-anchor="middle">MIM</text>
+  <path class="e" d="M200,298 V312 H90 V326"/>
+  <path class="l" d="M90,298 V312"/>
+  <text class="n" x="90" y="346" text-anchor="middle">DINOv2</text>
+  <path class="e" d="M90,354 V378"/>
+  <text class="n" x="90" y="396" text-anchor="middle">Register</text>
+  <path class="e" d="M90,404 V428"/>
+  <text class="n" x="90" y="448" text-anchor="middle">DINOv3</text>
+</svg>

@@ -1,0 +1,25 @@
+<svg width="600" height="250" viewBox="0 0 600 250" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker>
+    <style>
+      text{font-family:"Inter","PingFang SC","Noto Sans SC",sans-serif;fill:#14532d;font-size:14px}
+      .b{fill:#fff;stroke:#15803d;stroke-width:1.8}
+      .e{stroke:#15803d;stroke-width:1.5;fill:none;marker-end:url(#a)}
+      .s{fill:#334155;font-size:13px}
+    </style>
+  </defs>
+  <rect width="600" height="250" rx="8" fill="#f8fafc"/>
+  <rect class="b" x="30" y="24" width="200" height="60" rx="6"/>
+  <text x="130" y="48" text-anchor="middle" font-weight="600">FIG</text>
+  <text x="130" y="70" text-anchor="middle" font-size="13">(Flexible Identity Generator)</text>
+  <text class="s" x="130" y="104" text-anchor="middle">造 ID</text>
+  <path class="e" d="M230,54 H318"/>
+  <rect class="b" x="320" y="24" width="220" height="60" rx="6"/>
+  <text x="430" y="48" text-anchor="middle" font-weight="600">Cross-camera</text>
+  <text x="430" y="70" text-anchor="middle" font-weight="600">Diversification</text>
+  <text class="s" x="430" y="104" text-anchor="middle">pose / background 来自 LUPerson</text>
+  <path class="e" d="M540,54 H565 V130 H130 V158"/>
+  <rect class="b" x="30" y="160" width="200" height="60" rx="6"/>
+  <text x="130" y="184" text-anchor="middle" font-weight="600">Style Realization</text>
+  <text x="130" y="206" text-anchor="middle" font-size="13">风格注入</text>
+</svg>
