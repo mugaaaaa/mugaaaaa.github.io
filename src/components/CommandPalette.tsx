@@ -102,7 +102,7 @@ export default function CommandPalette({ posts, locale = 'zh', glassTintAlpha }:
         onClick={() => setOpen(false)}
       />
       <LiquidGlass
-        className="pointer-events-auto relative w-full max-w-2xl overflow-hidden rounded-[24px] px-4 py-4 text-stone-950 shadow-[0_36px_110px_-38px_rgba(0,0,0,0.86)] md:px-5"
+        className="pointer-events-auto relative w-full max-w-2xl overflow-hidden rounded-[24px] px-4 py-4 text-stone-950 md:px-5"
         {...glassPresets.commandPalette}
         tintAlpha={glassTintAlpha ?? glassPresets.commandPalette.tintAlpha}
       >

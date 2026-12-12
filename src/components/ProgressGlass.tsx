@@ -149,7 +149,7 @@ export default function ProgressGlass({
 
   return (
     <LiquidGlass
-      className="pointer-events-auto fixed right-4 top-1/2 z-40 hidden w-[188px] -translate-y-1/2 rounded-[18px] px-4 py-4 text-stone-950 shadow-[0_34px_100px_-34px_rgba(10,10,10,0.86)] lg:block"
+      className="pointer-events-auto fixed right-4 top-1/2 z-40 hidden w-[188px] -translate-y-1/2 rounded-[18px] px-4 py-4 text-stone-950 lg:block"
       {...glassPresets.progress}
       tintAlpha={glassTintAlpha ?? glassPresets.progress.tintAlpha}
     >

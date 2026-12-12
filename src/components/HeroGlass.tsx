@@ -4,7 +4,7 @@ import { LiquidGlass } from './LiquidGlass';
 export default function HeroGlass() {
   return (
     <LiquidGlass
-      className="absolute right-8 top-32 z-20 hidden w-72 rounded-[28px] px-5 py-4 text-stone-950 shadow-[0_36px_100px_-38px_rgba(10,10,10,0.88)] lg:block"
+      className="absolute right-8 top-32 z-20 hidden w-72 rounded-[28px] px-5 py-4 text-stone-950 lg:block"
       {...glassPresets.hero}
     >
       <p className="text-[11px] font-black uppercase text-stone-700">Now drafting</p>

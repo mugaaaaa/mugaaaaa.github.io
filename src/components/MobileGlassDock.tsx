@@ -38,7 +38,7 @@ export default function MobileGlassDock({ locale = 'zh', glassTintAlpha }: Mobil
 
   return (
     <LiquidGlass
-      className="pointer-events-auto fixed bottom-4 left-1/2 z-50 flex -translate-x-1/2 items-center gap-1 rounded-full px-2 py-2 text-stone-950 shadow-[0_30px_88px_-32px_rgba(10,10,10,0.86)] md:hidden"
+      className="pointer-events-auto fixed bottom-4 left-1/2 z-50 flex -translate-x-1/2 items-center gap-1 rounded-full px-2 py-2 text-stone-950 md:hidden"
       {...glassPresets.mobileDock}
       tintAlpha={glassTintAlpha ?? glassPresets.mobileDock.tintAlpha}
     >

@@ -206,8 +206,8 @@ const endQuotePlain = t.home.endQuote.map((part) => part.text).join('');
         <div class="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-36 bg-gradient-to-t from-black/58 to-transparent"></div>
         <div class="hero-carousel-arrow-shell hero-carousel-arrow-left" data-hero-prev-shell hidden>
           <LiquidGlass
-            className="hero-carousel-arrow-glass pointer-events-auto rounded-full p-1 text-stone-950 shadow-[0_24px_70px_-42px_rgba(0,0,0,0.86)]"
-            {...glassPresets.carousel}
+            className="hero-carousel-arrow-glass pointer-events-auto rounded-full p-1 text-stone-950"
+            {...glassPresets.heroArrow}
             client:load
           >
             <button type="button" class="hero-carousel-arrow-button" aria-label="Previous hero image" data-hero-prev>
@@ -217,8 +217,8 @@ const endQuotePlain = t.home.endQuote.map((part) => part.text).join('');
         </div>
         <div class="hero-carousel-arrow-shell hero-carousel-arrow-right" data-hero-next-shell>
           <LiquidGlass
-            className="hero-carousel-arrow-glass pointer-events-auto rounded-full p-1 text-stone-950 shadow-[0_24px_70px_-42px_rgba(0,0,0,0.86)]"
-            {...glassPresets.carousel}
+            className="hero-carousel-arrow-glass pointer-events-auto rounded-full p-1 text-stone-950"
+            {...glassPresets.heroArrow}
             client:load
           >
             <button type="button" class="hero-carousel-arrow-button" aria-label="Next hero image" data-hero-next>
@@ -240,7 +240,7 @@ const endQuotePlain = t.home.endQuote.map((part) => part.text).join('');
                 {t.home.heroSubtitle}
               </p>
               <LiquidGlass
-                className="hidden w-full min-w-0 grid-cols-3 gap-1 rounded-full px-2 py-2 text-center text-white shadow-[0_24px_80px_-42px_rgba(0,0,0,0.86)] md:grid"
+                className="hidden w-full min-w-0 grid-cols-3 gap-1 rounded-full px-2 py-2 text-center text-white md:grid"
                 {...glassPresets.segmented}
                 client:load
               >
@@ -293,8 +293,8 @@ const endQuotePlain = t.home.endQuote.map((part) => part.text).join('');
               <div class="mx-auto flex max-w-7xl justify-between px-5 md:px-8 lg:px-10">
                 <div data-volume-prev data-home-track-prev hidden>
                   <LiquidGlass
-                    className="volume-pager pointer-events-auto rounded-full p-1 text-stone-950 shadow-[0_28px_90px_-34px_rgba(0,0,0,0.86)]"
-                    {...glassPresets.carousel}
+                    className="volume-pager pointer-events-auto rounded-full p-1 text-stone-950"
+                    {...glassPresets.pager}
                     client:load
                   >
                     <button
@@ -308,8 +308,8 @@ const endQuotePlain = t.home.endQuote.map((part) => part.text).join('');
                 </div>
                 <div data-volume-next data-home-track-next hidden class="ml-auto">
                   <LiquidGlass
-                    className="volume-pager pointer-events-auto rounded-full p-1 text-stone-950 shadow-[0_28px_90px_-34px_rgba(0,0,0,0.86)]"
-                    {...glassPresets.carousel}
+                    className="volume-pager pointer-events-auto rounded-full p-1 text-stone-950"
+                    {...glassPresets.pager}
                     client:load
                   >
                     <button
@@ -359,7 +359,7 @@ const endQuotePlain = t.home.endQuote.map((part) => part.text).join('');
                 </p>
               </div>
               <LiquidGlass
-                className="w-fit rounded-full px-1 py-1 text-white shadow-[0_24px_70px_-38px_rgba(0,0,0,0.9)] md:justify-self-end"
+                className="w-fit rounded-full px-1 py-1 text-white md:justify-self-end"
                 {...glassPresets.pill}
                 client:load
               >
@@ -402,8 +402,8 @@ const endQuotePlain = t.home.endQuote.map((part) => part.text).join('');
               <div class="mx-auto flex max-w-7xl justify-between px-5 md:px-8 lg:px-10">
                 <div data-home-track-prev hidden>
                   <LiquidGlass
-                    className="volume-pager pointer-events-auto rounded-full p-1 text-stone-950 shadow-[0_28px_90px_-34px_rgba(0,0,0,0.9)]"
-                    {...glassPresets.carousel}
+                    className="volume-pager pointer-events-auto rounded-full p-1 text-stone-950"
+                    {...glassPresets.pager}
                     client:load
                   >
                     <button
@@ -417,8 +417,8 @@ const endQuotePlain = t.home.endQuote.map((part) => part.text).join('');
                 </div>
                 <div data-home-track-next hidden class="ml-auto">
                   <LiquidGlass
-                    className="volume-pager pointer-events-auto rounded-full p-1 text-stone-950 shadow-[0_28px_90px_-34px_rgba(0,0,0,0.9)]"
-                    {...glassPresets.carousel}
+                    className="volume-pager pointer-events-auto rounded-full p-1 text-stone-950"
+                    {...glassPresets.pager}
                     client:load
                   >
                     <button

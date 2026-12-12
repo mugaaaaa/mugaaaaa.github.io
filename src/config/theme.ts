@@ -61,6 +61,7 @@ export type ThemeTokens = {
   'glass-accent': string; // active solid (was #050505)
   'glass-accent-ink': string; // text on the active solid
   'glass-divider': string; // hairline divider on glass
+  'glass-stroke': string; // outer hairline at the glass edge
 };
 
 const lightBase: ThemeTokens = {
@@ -95,6 +96,7 @@ const lightBase: ThemeTokens = {
   'glass-accent': '#050505',
   'glass-accent-ink': '#ffffff',
   'glass-divider': 'rgba(12, 10, 9, 0.12)',
+  'glass-stroke': 'rgba(12, 10, 9, 0.16)',
 };
 
 export const themeTokens: Record<ThemeSurface, Record<ThemeMode, ThemeTokens>> = {
@@ -134,6 +136,7 @@ export const themeTokens: Record<ThemeSurface, Record<ThemeMode, ThemeTokens>> =
       'glass-accent': '#e8eaed',
       'glass-accent-ink': '#16171c',
       'glass-divider': 'rgba(255, 255, 255, 0.13)',
+      'glass-stroke': 'rgba(255, 255, 255, 0.18)',
     },
   },
   article: {
@@ -173,6 +176,7 @@ export const themeTokens: Record<ThemeSurface, Record<ThemeMode, ThemeTokens>> =
       'glass-accent': '#ece6d8',
       'glass-accent-ink': '#17150f',
       'glass-divider': 'rgba(255, 255, 255, 0.12)',
+      'glass-stroke': 'rgba(255, 255, 255, 0.17)',
     },
   },
 };

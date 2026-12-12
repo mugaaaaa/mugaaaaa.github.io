@@ -23,18 +23,48 @@ import {
 // ---------- Bezel profile (measured from macOS Liquid Glass) ----------
 // Measured on macOS 27.3 (SwiftUI `.glassEffect(.regular)`) by phase-shift structured light:
 // the inward displacement depends only on the true distance to the edge, in points, with a
-// fixed shape; only its peak scales with the element's size. It does not depend on the
-// corner radius, and the direction follows the rounded-rect SDF gradient.
+// fixed shape; its peak scales with the element's size, and on small shapes (half of
+// min(W,H) below ~36pt, i.e. most capsules) the shape is also squeezed toward the edge, so
+// the refraction stays a band along the rim instead of reaching the centre line. It does
+// not depend on the corner radius, and the direction follows the rounded-rect SDF gradient.
 
 /** Inward displacement vs depth from the edge, 1px (= 1pt) steps, normalised to 1 at the edge. */
 const BEZEL_SHAPE = [
   1, 0.803, 0.624, 0.497, 0.403, 0.334, 0.278, 0.231, 0.191, 0.155, 0.124, 0.097, 0.074,
   0.054, 0.037, 0.021, 0.009, 0.001, -0.005, -0.01, -0.011, -0.01, -0.01, -0.009, -0.007,
 ];
+type Table = ReadonlyArray<readonly [number, number]>;
 /** Peak inward displacement (px) vs half of min(width, height) (px). Flat beyond the last point. */
-const BEZEL_AMPLITUDE: ReadonlyArray<readonly [number, number]> = [
-  [0, 0], [12, 8.6], [16, 11.3], [20, 14], [28, 20.5], [36, 29.2], [44, 38.9], [56, 49.2], [95, 52.2],
+const BEZEL_AMPLITUDE: Table = [
+  [0, 0], [12, 8.8], [16, 12.1], [20, 15.4], [28, 21.5], [36, 28.7], [44, 37.4], [56, 51.2], [95, 52.2],
 ];
+/**
+ * Depth squeeze k vs half of min(width, height) (px): the shape is sampled at depth / k.
+ * Flat outside the table (0.62 for tiny shapes, 1 from 44px up).
+ */
+const BEZEL_DEPTH_SCALE: Table = [
+  [20, 0.62], [28, 0.78], [36, 0.96], [44, 1],
+];
+
+function lookup(table: Table, x: number): number {
+  if (x <= table[0][0]) return table[0][1];
+  for (let i = 1; i < table.length; i++) {
+    const [x1, y1] = table[i];
+    if (x <= x1) {
+      const [x0, y0] = table[i - 1];
+      return y0 + ((y1 - y0) * (x - x0)) / (x1 - x0);
+    }
+  }
+  return table[table.length - 1][1];
+}
+
+export function bezelAmplitude(halfMin: number): number {
+  return lookup(BEZEL_AMPLITUDE, halfMin);
+}
+
+export function bezelDepthScale(halfMin: number): number {
+  return lookup(BEZEL_DEPTH_SCALE, halfMin);
+}
 
 function bezelShape(depth: number): number {
   if (depth <= 0) return 1;
@@ -44,17 +74,6 @@ function bezelShape(depth: number): number {
   const i = Math.floor(depth);
   const f = depth - i;
   return BEZEL_SHAPE[i] * (1 - f) + BEZEL_SHAPE[i + 1] * f;
-}
-
-export function bezelAmplitude(halfMin: number): number {
-  for (let i = 1; i < BEZEL_AMPLITUDE.length; i++) {
-    const [h1, a1] = BEZEL_AMPLITUDE[i];
-    if (halfMin <= h1) {
-      const [h0, a0] = BEZEL_AMPLITUDE[i - 1];
-      return a0 + ((a1 - a0) * (halfMin - h0)) / (h1 - h0);
-    }
-  }
-  return BEZEL_AMPLITUDE[BEZEL_AMPLITUDE.length - 1][1];
 }
 
 // ---------- Module-level LRU caches (shared across all instances) ----------
@@ -131,6 +150,7 @@ function generateDispMap(W: number, H: number, R: number, dpr: number): string {
   const cacheKey = `m|${W}|${H}|${R}|${dpr}`;
   const cached = cacheGet(dispMapCache, cacheKey);
   if (cached) return cached;
+  const depthUnit = dpr * bezelDepthScale(Math.min(W, H) / 2);
   const url = paintSdfMap(W, H, R, dpr, (data, idx, nx, ny, depth, aa) => {
     if (depth < -aa) {
       data[idx] = 128; data[idx + 1] = 128; data[idx + 2] = 128; data[idx + 3] = 0;
@@ -139,7 +159,7 @@ function generateDispMap(W: number, H: number, R: number, dpr: number): string {
     let mag = 1;
     let alpha = 255;
     if (depth >= 0) {
-      mag = bezelShape(depth / dpr);
+      mag = bezelShape(depth / depthUnit);
     } else {
       mag = 1 + depth / aa;
       alpha = Math.round(255 * mag);
@@ -166,9 +186,10 @@ function generateSpecMap(
   const angle = (angleDeg * Math.PI) / 180;
   const sx = Math.cos(angle);
   const sy = Math.sin(angle);
+  const depthUnit = dpr * bezelDepthScale(Math.min(W, H) / 2);
   const url = paintSdfMap(W, H, R, dpr, (data, idx, nx, ny, depth, aa) => {
     if (depth < -aa) { data[idx + 3] = 0; return; }
-    const mag = depth >= 0 ? Math.abs(bezelShape(depth / dpr)) : 1 + depth / aa;
+    const mag = depth >= 0 ? Math.abs(bezelShape(depth / depthUnit)) : 1 + depth / aa;
     if (mag < 1e-4) { data[idx + 3] = 0; return; }
     const phong = Math.pow(Math.max(0, nx * sx + ny * sy), shininess);
     const c = Math.max(0, Math.min(255, Math.round(mag * phong * intensity * 255)));
@@ -182,7 +203,7 @@ function generateSpecMap(
 export interface LiquidGlassProps extends Omit<HTMLAttributes<HTMLDivElement>, 'style'> {
   /**
    * Multiplier on the measured macOS refraction strength, whose edge displacement grows with
-   * the element's size (about 20px for a 56px-tall pill, 52px from ~190px up). Default 1.
+   * the element's size (about 21px for a 56px-tall pill, 52px from ~190px up). Default 1.
    */
   refraction?: number;
   /** Chromatic aberration strength. Range 0–1. Default 0 (single-pass). */
@@ -201,6 +222,11 @@ export interface LiquidGlassProps extends Omit<HTMLAttributes<HTMLDivElement>, '
   lightAngle?: number;
   /** Corner radius in px. If omitted, reads computed `border-radius`; falls back to capsule (min(W,H)/2). */
   radius?: number;
+  /**
+   * Drop shadow, as a CSS box-shadow value. Exposed as `--glass-shadow`; global.css layers
+   * the hairline rim over it, so don't set `box-shadow` / `shadow-*` on the element itself.
+   */
+  shadow?: string;
   /** Forwarded to the inner div. */
   style?: CSSProperties;
   /** Content rendered inside the glass element. */
@@ -218,6 +244,7 @@ export const LiquidGlass = forwardRef<HTMLDivElement, LiquidGlassProps>(function
     specular = 0.55,
     lightAngle = -60,
     radius,
+    shadow,
     className,
     style,
     children,
@@ -393,8 +420,9 @@ export const LiquidGlass = forwardRef<HTMLDivElement, LiquidGlassProps>(function
           backdropFilter: cssFilter,
           WebkitBackdropFilter: cssFilter,
           backgroundColor: tintBg,
+          ...(shadow ? { '--glass-shadow': shadow } : null),
           ...style,
-        }}
+        } as CSSProperties}
         {...rest}
       >
         {children}

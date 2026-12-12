@@ -198,7 +198,7 @@ export default function FloatingGlass({
   return (
     <div className="pointer-events-none fixed inset-0 z-50">
       <LiquidGlass
-        className="pointer-events-auto fixed left-1/2 top-4 flex w-[calc(100%-1rem)] max-w-[840px] -translate-x-1/2 items-center justify-start gap-1 rounded-full px-2 py-2 text-stone-950 shadow-[0_28px_96px_-24px_rgba(10,10,10,0.58)] sm:w-[calc(100%-2rem)] sm:gap-2 sm:px-3 sm:justify-between"
+        className="pointer-events-auto fixed left-1/2 top-4 flex w-[calc(100%-1rem)] max-w-[840px] -translate-x-1/2 items-center justify-start gap-1 rounded-full px-2 py-2 text-stone-950 sm:w-[calc(100%-2rem)] sm:gap-2 sm:px-3 sm:justify-between"
         {...glassPresets.toolbar}
         tintAlpha={glassTintAlpha ?? glassPresets.toolbar.tintAlpha}
       >
@@ -266,7 +266,7 @@ export default function FloatingGlass({
           style={languageMenuStyle}
         >
           <LiquidGlass
-            className="language-menu-popover grid w-full gap-1 rounded-[18px] px-2 py-2 text-stone-950 shadow-[0_32px_96px_-34px_rgba(10,10,10,0.86)]"
+            className="language-menu-popover grid w-full gap-1 rounded-[18px] px-2 py-2 text-stone-950"
             {...glassPresets.menu}
             tintAlpha={glassTintAlpha ?? glassPresets.menu.tintAlpha}
           >
@@ -304,7 +304,7 @@ export default function FloatingGlass({
           style={mobileMenuStyle}
         >
           <LiquidGlass
-            className="mobile-menu-popover grid w-full gap-1 rounded-[18px] px-2 py-2 text-stone-950 shadow-[0_32px_96px_-34px_rgba(10,10,10,0.86)]"
+            className="mobile-menu-popover grid w-full gap-1 rounded-[18px] px-2 py-2 text-stone-950"
             {...glassPresets.menu}
             tintAlpha={glassTintAlpha ?? glassPresets.menu.tintAlpha}
           >
@@ -349,7 +349,7 @@ export default function FloatingGlass({
       )}
 
       <LiquidGlass
-        className="pointer-events-auto fixed left-5 top-1/2 hidden -translate-y-1/2 flex-col items-center gap-1 rounded-full px-2 py-2 text-stone-950 shadow-[12px_28px_96px_-24px_rgba(10,10,10,0.9)] md:flex"
+        className="pointer-events-auto fixed left-5 top-1/2 hidden -translate-y-1/2 flex-col items-center gap-1 rounded-full px-2 py-2 text-stone-950 md:flex"
         {...glassPresets.sideRail}
         tintAlpha={glassTintAlpha ?? glassPresets.sideRail.tintAlpha}
       >
