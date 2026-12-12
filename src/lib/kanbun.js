@@ -140,7 +140,9 @@ const renderUnit = ({ base, furigana, okuri, kaeri, saidokuFurigana, saidokuOkur
     marks.push(span('kanbun-right', mark('furigana', furigana) + mark('okuri', okuri)));
   }
   if (kaeri) {
-    marks.push(span('kanbun-kaeri', Array.from(kaeri, (char) => mark('kaeri-char', char)).join('')));
+    // 一's ink sits mid-box, so a compound like 一レ needs a deeper overlap to join up.
+    const kaeriChar = (char) => span(char === '一' ? 'kanbun-kaeri-char is-ichi' : 'kanbun-kaeri-char', escapeHtml(char));
+    marks.push(span('kanbun-kaeri', Array.from(kaeri, kaeriChar).join('')));
   }
   if (saidokuFurigana || saidokuOkuri) {
     const saidoku = mark('saidoku-furigana', saidokuFurigana) + mark('saidoku-okuri', saidokuOkuri);
