@@ -569,6 +569,25 @@ img {
   margin-block: 0 1.6rem;
 }
 
+/* The standard layout spaces blocks and list items with physical top/bottom margins
+   and indents lists on the left. In vertical-rl those land on the inline axis, so
+   paragraphs, lists and later list items start lower than headings. Reset them and
+   use logical spacing instead. */
+.prose-content-vertical-page :is(p, ul, ol, blockquote, table, .ruby-source) {
+  margin-bottom: 0;
+  margin-top: 0;
+}
+
+.prose-content-vertical-page :is(ul, ol) {
+  padding: 0;
+  padding-inline-start: 1.35rem;
+}
+
+.prose-content-vertical-page li + li {
+  margin-top: 0;
+  margin-block-start: 0.35rem;
+}
+
 .prose-content-vertical-page h1,
 .prose-content-vertical-page h2,
 .prose-content-vertical-page h3 {
