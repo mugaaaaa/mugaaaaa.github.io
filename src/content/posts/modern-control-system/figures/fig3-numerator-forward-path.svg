@@ -1,0 +1,166 @@
+<svg width="740" height="365" viewBox="0 0 740 365" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="tikz-arrow3" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="6.5" markerHeight="5.2" orient="auto-start-reverse">
+      <path d="M 0 0.8 L 9.5 4 L 0 7.2 L 2.2 4 z" fill="#111111"/>
+    </marker>
+    <marker id="tikz-arrow3-bold" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="5.6" orient="auto-start-reverse">
+      <path d="M 0 0.8 L 9.5 4 L 0 7.2 L 2.2 4 z" fill="#111111"/>
+    </marker>
+  </defs>
+
+  <rect width="740" height="365" fill="#ffffff"/>
+
+  <!-- Vertical divider -->
+  <line x1="316" y1="16" x2="316" y2="348" stroke="#d4d4d8" stroke-width="0.9"/>
+
+  <!-- ==================== (a) LEFT: MATRIX A_4 ==================== -->
+  <text x="158" y="28" text-anchor="middle" font-family="'Songti SC','STSong','SimSun',serif" font-size="13" font-weight="bold" fill="#111111">
+    (a) 分子矩阵 <tspan font-family="'STIX Two Text','Times New Roman',serif" font-style="italic">A</tspan><tspan font-family="'STIX Two Text','Times New Roman',serif" baseline-shift="sub" font-size="9" font-style="italic">n</tspan>（以 <tspan font-family="'STIX Two Text','Times New Roman',serif" font-style="italic">n</tspan> = 4 为例）
+  </text>
+  <text x="158" y="48" text-anchor="middle" font-family="'STIX Two Text','Times New Roman',serif" font-size="11.5" fill="#333333">
+    <tspan font-style="italic">σ</tspan> = (4 → 1 → 3 → 4)(2)
+  </text>
+
+  <!-- Col headers -->
+  <text x="92" y="72" text-anchor="middle" font-family="'STIX Two Text','Times New Roman',serif" font-size="11" fill="#555555">1</text>
+  <text x="142" y="72" text-anchor="middle" font-family="'STIX Two Text','Times New Roman',serif" font-size="11" fill="#555555">2</text>
+  <text x="192" y="72" text-anchor="middle" font-family="'STIX Two Text','Times New Roman',serif" font-size="11" fill="#555555">3</text>
+  <text x="244" y="72" text-anchor="middle" font-family="'STIX Two Text','Times New Roman',serif" font-size="11" font-weight="bold" fill="#111111">4 (<tspan font-style="italic">b</tspan>)</text>
+
+  <!-- Row headers -->
+  <text x="54" y="99" text-anchor="end" font-family="'STIX Two Text','Times New Roman',serif" font-size="11" fill="#555555">1</text>
+  <text x="54" y="132" text-anchor="end" font-family="'STIX Two Text','Times New Roman',serif" font-size="11" fill="#555555">2</text>
+  <text x="54" y="165" text-anchor="end" font-family="'STIX Two Text','Times New Roman',serif" font-size="11" fill="#555555">3</text>
+  <text x="54" y="198" text-anchor="end" font-family="'STIX Two Text','Times New Roman',serif" font-size="11" fill="#555555">4</text>
+
+  <!-- Subtle column 4 shading -->
+  <rect x="220" y="79" width="48" height="132" fill="#f4f4f5"/>
+  <line x1="219" y1="79" x2="219" y2="211" stroke="#71717a" stroke-width="0.9" stroke-dasharray="3,2"/>
+
+  <!-- Matrix Brackets [ ] -->
+  <path d="M 68 78 L 61 78 L 61 212 L 68 212" fill="none" stroke="#111111" stroke-width="1.3"/>
+  <path d="M 264 78 L 271 78 L 271 212 L 264 212" fill="none" stroke="#111111" stroke-width="1.3"/>
+
+  <!-- Selected cells -->
+  <!-- (1,4): +t10 -->
+  <rect x="224" y="83" width="40" height="23" fill="#ffffff" stroke="#111111" stroke-width="1.3"/>
+  <!-- (3,1): -t31 -->
+  <rect x="72" y="149" width="40" height="23" fill="#f3f4f6" stroke="#111111" stroke-width="1.3"/>
+  <!-- (4,3): -t43 -->
+  <rect x="172" y="182" width="40" height="23" fill="#f3f4f6" stroke="#111111" stroke-width="1.3"/>
+  <!-- (2,2): 1-t22 -->
+  <rect x="122" y="116" width="40" height="23" fill="#ffffff" stroke="#111111" stroke-width="1.1" stroke-dasharray="3,2"/>
+
+  <!-- Entries -->
+  <!-- Row 1 -->
+  <text x="92" y="99" text-anchor="middle" font-family="'STIX Two Text','Times New Roman',serif" font-size="11" fill="#9ca3af">1−<tspan font-style="italic">t</tspan><tspan baseline-shift="sub" font-size="8">11</tspan></text>
+  <text x="142" y="99" text-anchor="middle" font-family="'STIX Two Text','Times New Roman',serif" font-size="11" fill="#9ca3af">−<tspan font-style="italic">t</tspan><tspan baseline-shift="sub" font-size="8">12</tspan></text>
+  <text x="192" y="99" text-anchor="middle" font-family="'STIX Two Text','Times New Roman',serif" font-size="11" fill="#9ca3af">−<tspan font-style="italic">t</tspan><tspan baseline-shift="sub" font-size="8">13</tspan></text>
+  <text x="244" y="99" text-anchor="middle" font-family="'STIX Two Text','Times New Roman',serif" font-size="11.5" font-weight="bold" fill="#111111">+<tspan font-style="italic">t</tspan><tspan baseline-shift="sub" font-size="8.5" font-weight="normal">10</tspan></text>
+  <!-- Row 2 -->
+  <text x="92" y="132" text-anchor="middle" font-family="'STIX Two Text','Times New Roman',serif" font-size="11" fill="#9ca3af">−<tspan font-style="italic">t</tspan><tspan baseline-shift="sub" font-size="8">21</tspan></text>
+  <text x="142" y="132" text-anchor="middle" font-family="'STIX Two Text','Times New Roman',serif" font-size="11" font-weight="bold" fill="#111111">1−<tspan font-style="italic">t</tspan><tspan baseline-shift="sub" font-size="8" font-weight="normal">22</tspan></text>
+  <text x="192" y="132" text-anchor="middle" font-family="'STIX Two Text','Times New Roman',serif" font-size="11" fill="#9ca3af">−<tspan font-style="italic">t</tspan><tspan baseline-shift="sub" font-size="8">23</tspan></text>
+  <text x="244" y="132" text-anchor="middle" font-family="'STIX Two Text','Times New Roman',serif" font-size="11" fill="#555555">+<tspan font-style="italic">t</tspan><tspan baseline-shift="sub" font-size="8">20</tspan></text>
+  <!-- Row 3 -->
+  <text x="92" y="165" text-anchor="middle" font-family="'STIX Two Text','Times New Roman',serif" font-size="11.5" font-weight="bold" fill="#111111">−<tspan font-style="italic">t</tspan><tspan baseline-shift="sub" font-size="8.5" font-weight="normal">31</tspan></text>
+  <text x="142" y="165" text-anchor="middle" font-family="'STIX Two Text','Times New Roman',serif" font-size="11" fill="#9ca3af">−<tspan font-style="italic">t</tspan><tspan baseline-shift="sub" font-size="8">32</tspan></text>
+  <text x="192" y="165" text-anchor="middle" font-family="'STIX Two Text','Times New Roman',serif" font-size="11" fill="#9ca3af">1−<tspan font-style="italic">t</tspan><tspan baseline-shift="sub" font-size="8">33</tspan></text>
+  <text x="244" y="165" text-anchor="middle" font-family="'STIX Two Text','Times New Roman',serif" font-size="11" fill="#555555">+<tspan font-style="italic">t</tspan><tspan baseline-shift="sub" font-size="8">30</tspan></text>
+  <!-- Row 4 -->
+  <text x="92" y="198" text-anchor="middle" font-family="'STIX Two Text','Times New Roman',serif" font-size="11" fill="#9ca3af">−<tspan font-style="italic">t</tspan><tspan baseline-shift="sub" font-size="8">41</tspan></text>
+  <text x="142" y="198" text-anchor="middle" font-family="'STIX Two Text','Times New Roman',serif" font-size="11" fill="#9ca3af">−<tspan font-style="italic">t</tspan><tspan baseline-shift="sub" font-size="8">42</tspan></text>
+  <text x="192" y="198" text-anchor="middle" font-family="'STIX Two Text','Times New Roman',serif" font-size="11.5" font-weight="bold" fill="#111111">−<tspan font-style="italic">t</tspan><tspan baseline-shift="sub" font-size="8.5" font-weight="normal">43</tspan></text>
+  <text x="244" y="198" text-anchor="middle" font-family="'STIX Two Text','Times New Roman',serif" font-size="11" fill="#555555">+<tspan font-style="italic">t</tspan><tspan baseline-shift="sub" font-size="8">40</tspan></text>
+
+  <!-- Notes on Left -->
+  <rect x="28" y="232" width="264" height="106" fill="#fafafa" stroke="#a1a1aa" stroke-width="0.9"/>
+  <text x="40" y="254" font-family="'Songti SC','STSong','SimSun',serif" font-size="11.5" font-weight="bold" fill="#111111">
+    第 <tspan font-family="'STIX Two Text','Times New Roman',serif" font-style="italic">n</tspan> 列替换为 <tspan font-family="'STIX Two Text','Times New Roman',serif" font-style="italic">b</tspan> 的结构效应：
+  </text>
+  <text x="40" y="276" font-family="'Songti SC','STSong','SimSun',serif" font-size="11" fill="#333333">
+    1. 第 <tspan font-family="'STIX Two Text','Times New Roman',serif" font-style="italic">n</tspan> 列表示自源节点 <tspan font-family="'STIX Two Text','Times New Roman',serif" font-style="italic">x</tspan><tspan font-family="'STIX Two Text','Times New Roman',serif" baseline-shift="sub" font-size="8">0</tspan> 引出的支路 +<tspan font-family="'STIX Two Text','Times New Roman',serif" font-style="italic">t</tspan><tspan font-family="'STIX Two Text','Times New Roman',serif" baseline-shift="sub" font-size="8" font-style="italic">i</tspan><tspan font-family="'STIX Two Text','Times New Roman',serif" baseline-shift="sub" font-size="8">0</tspan>；
+  </text>
+  <text x="40" y="298" font-family="'Songti SC','STSong','SimSun',serif" font-size="11" fill="#333333">
+    2. 对角元 (<tspan font-family="'STIX Two Text','Times New Roman',serif" font-style="italic">n</tspan>,<tspan font-family="'STIX Two Text','Times New Roman',serif" font-style="italic">n</tspan>) 处不含 1，无“空闲”项；
+  </text>
+  <text x="40" y="320" font-family="'Songti SC','STSong','SimSun',serif" font-size="11" fill="#333333">
+    3. 首条边 +<tspan font-family="'STIX Two Text','Times New Roman',serif" font-style="italic">t</tspan><tspan font-family="'STIX Two Text','Times New Roman',serif" baseline-shift="sub" font-size="8" font-style="italic">i</tspan><tspan font-family="'STIX Two Text','Times New Roman',serif" baseline-shift="sub" font-size="8">0</tspan> 取正号，少引入一个负号。
+  </text>
+
+  <!-- ==================== (b) RIGHT TOP: FORWARD PATH ==================== -->
+  <text x="338" y="28" font-family="'Songti SC','STSong','SimSun',serif" font-size="13" font-weight="bold" fill="#111111">
+    (b) 包含 <tspan font-family="'STIX Two Text','Times New Roman',serif" font-style="italic">n</tspan> 的轮换与其余节点主子式的分离
+  </text>
+
+  <!-- Top sub-box: Forward path -->
+  <rect x="338" y="44" width="380" height="142" fill="#ffffff" stroke="#111111" stroke-width="0.9"/>
+  <text x="352" y="65" font-family="'Songti SC','STSong','SimSun',serif" font-size="11.5" font-weight="bold" fill="#111111">
+    ① 含 <tspan font-family="'STIX Two Text','Times New Roman',serif" font-style="italic">n</tspan> 轮换 (4 → 1 → 3 → 4) 对应前向通路 <tspan font-family="'STIX Two Text','Times New Roman',serif" font-style="italic">P</tspan><tspan font-family="'STIX Two Text','Times New Roman',serif" baseline-shift="sub" font-size="8.5" font-style="italic">k</tspan>
+  </text>
+
+  <!-- Path x0 -> x1 -> x3 -> x4 -->
+  <line x1="395" y1="104" x2="458" y2="104" stroke="#111111" stroke-width="1.8" marker-end="url(#tikz-arrow3-bold)"/>
+  <line x1="494" y1="104" x2="557" y2="104" stroke="#111111" stroke-width="1.8" marker-end="url(#tikz-arrow3-bold)"/>
+  <line x1="593" y1="104" x2="656" y2="104" stroke="#111111" stroke-width="1.8" marker-end="url(#tikz-arrow3-bold)"/>
+
+  <text x="426" y="94" text-anchor="middle" font-family="'STIX Two Text','Times New Roman',serif" font-size="12" fill="#111111">+<tspan font-style="italic">t</tspan><tspan baseline-shift="sub" font-size="8.5">10</tspan></text>
+  <text x="525" y="94" text-anchor="middle" font-family="'STIX Two Text','Times New Roman',serif" font-size="12" fill="#111111">−<tspan font-style="italic">t</tspan><tspan baseline-shift="sub" font-size="8.5">31</tspan></text>
+  <text x="624" y="94" text-anchor="middle" font-family="'STIX Two Text','Times New Roman',serif" font-size="12" fill="#111111">−<tspan font-style="italic">t</tspan><tspan baseline-shift="sub" font-size="8.5">43</tspan></text>
+
+  <circle cx="376" cy="104" r="17" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
+  <circle cx="376" cy="104" r="13.5" fill="none" stroke="#111111" stroke-width="0.7"/>
+  <text x="376" y="108" text-anchor="middle" font-family="'STIX Two Text','Times New Roman',serif" font-style="italic" font-size="12.5" fill="#111111">x<tspan baseline-shift="sub" font-size="8.5" font-style="normal">0</tspan></text>
+
+  <circle cx="476" cy="104" r="15" fill="#f3f4f6" stroke="#111111" stroke-width="1.3"/>
+  <text x="476" y="108" text-anchor="middle" font-family="'STIX Two Text','Times New Roman',serif" font-style="italic" font-size="12.5" fill="#111111">x<tspan baseline-shift="sub" font-size="8.5" font-style="normal">1</tspan></text>
+
+  <circle cx="575" cy="104" r="15" fill="#f3f4f6" stroke="#111111" stroke-width="1.3"/>
+  <text x="575" y="108" text-anchor="middle" font-family="'STIX Two Text','Times New Roman',serif" font-style="italic" font-size="12.5" fill="#111111">x<tspan baseline-shift="sub" font-size="8.5" font-style="normal">3</tspan></text>
+
+  <circle cx="675" cy="104" r="17" fill="#f3f4f6" stroke="#111111" stroke-width="1.3"/>
+  <circle cx="675" cy="104" r="13.5" fill="none" stroke="#111111" stroke-width="0.7"/>
+  <text x="675" y="108" text-anchor="middle" font-family="'STIX Two Text','Times New Roman',serif" font-style="italic" font-size="12.5" fill="#111111">x<tspan baseline-shift="sub" font-size="8.5" font-style="normal">4</tspan></text>
+
+  <text x="528" y="146" text-anchor="middle" font-family="'Songti SC','STSong','SimSun',serif" font-size="11" fill="#333333">
+    节点两两互异，形成无重复节点的简单有向路（前向通路）
+  </text>
+  <text x="528" y="168" text-anchor="middle" font-family="'Songti SC','STSong','SimSun',serif" font-size="11.5" fill="#111111">
+    符号确定：<tspan font-family="'STIX Two Text','Times New Roman',serif">(−1)<tspan baseline-shift="super" font-size="8.5"><tspan font-style="italic">r</tspan>−1</tspan> · (−1)<tspan baseline-shift="super" font-size="8.5"><tspan font-style="italic">r</tspan>−1</tspan> = +1</tspan>（前向通路恒取正号）
+  </text>
+
+  <!-- ==================== (b) RIGHT BOTTOM: COFACTOR ==================== -->
+  <rect x="338" y="200" width="380" height="138" fill="#ffffff" stroke="#111111" stroke-width="0.9"/>
+  <text x="352" y="221" font-family="'Songti SC','STSong','SimSun',serif" font-size="11.5" font-weight="bold" fill="#111111">
+    ② 其余节点集 <tspan font-family="'STIX Two Text','Times New Roman',serif" font-style="italic">V</tspan> \ <tspan font-family="'STIX Two Text','Times New Roman',serif" font-style="italic">V</tspan>(<tspan font-family="'STIX Two Text','Times New Roman',serif" font-style="italic">P</tspan><tspan font-family="'STIX Two Text','Times New Roman',serif" baseline-shift="sub" font-size="8.5" font-style="italic">k</tspan>) 构成余子式 <tspan font-family="'STIX Two Text','Times New Roman',serif" font-style="italic">Δ</tspan><tspan font-family="'STIX Two Text','Times New Roman',serif" baseline-shift="sub" font-size="8.5" font-style="italic">k</tspan>
+  </text>
+
+  <!-- Occupied nodes -->
+  <rect x="354" y="236" width="174" height="54" fill="#fafafa" stroke="#a1a1aa" stroke-width="0.9" stroke-dasharray="3,2"/>
+  <text x="441" y="252" text-anchor="middle" font-family="'Songti SC','STSong','SimSun',serif" font-size="10.5" fill="#666666">
+    已被 <tspan font-family="'STIX Two Text','Times New Roman',serif" font-style="italic">P</tspan><tspan font-family="'STIX Two Text','Times New Roman',serif" baseline-shift="sub" font-size="8" font-style="italic">k</tspan> 占用的节点
+  </text>
+  <circle cx="386" cy="272" r="11.5" fill="#f4f4f5" stroke="#a1a1aa" stroke-width="1"/>
+  <text x="386" y="276" text-anchor="middle" font-family="'STIX Two Text','Times New Roman',serif" font-style="italic" font-size="11.5" fill="#71717a">x<tspan baseline-shift="sub" font-size="8" font-style="normal">1</tspan></text>
+  <circle cx="441" cy="272" r="11.5" fill="#f4f4f5" stroke="#a1a1aa" stroke-width="1"/>
+  <text x="441" y="276" text-anchor="middle" font-family="'STIX Two Text','Times New Roman',serif" font-style="italic" font-size="11.5" fill="#71717a">x<tspan baseline-shift="sub" font-size="8" font-style="normal">3</tspan></text>
+  <circle cx="496" cy="272" r="11.5" fill="#f4f4f5" stroke="#a1a1aa" stroke-width="1"/>
+  <text x="496" y="276" text-anchor="middle" font-family="'STIX Two Text','Times New Roman',serif" font-style="italic" font-size="11.5" fill="#71717a">x<tspan baseline-shift="sub" font-size="8" font-style="normal">4</tspan></text>
+
+  <!-- Remaining free node(s) -->
+  <rect x="544" y="236" width="158" height="54" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="623" y="252" text-anchor="middle" font-family="'Songti SC','STSong','SimSun',serif" font-size="10.5" fill="#111111">
+    剩余子图 {<tspan font-family="'STIX Two Text','Times New Roman',serif" font-style="italic">x</tspan><tspan font-family="'STIX Two Text','Times New Roman',serif" baseline-shift="sub" font-size="8">2</tspan>}
+  </text>
+  <path d="M 596 263 C 614 250, 616 284, 598 279" fill="none" stroke="#111111" stroke-width="1.1" marker-end="url(#tikz-arrow3)"/>
+  <circle cx="592" cy="273" r="11.5" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
+  <text x="592" y="277" text-anchor="middle" font-family="'STIX Two Text','Times New Roman',serif" font-style="italic" font-size="11.5" fill="#111111">x<tspan baseline-shift="sub" font-size="8" font-style="normal">2</tspan></text>
+  <text x="654" y="277" text-anchor="middle" font-family="'STIX Two Text','Times New Roman',serif" font-size="12" fill="#111111">1 − <tspan font-style="italic">t</tspan><tspan baseline-shift="sub" font-size="8.5">22</tspan></text>
+
+  <text x="528" y="309" text-anchor="middle" font-family="'Songti SC','STSong','SimSun',serif" font-size="11" fill="#333333">
+    凡与 <tspan font-family="'STIX Two Text','Times New Roman',serif" font-style="italic">V</tspan>(<tspan font-family="'STIX Two Text','Times New Roman',serif" font-style="italic">P</tspan><tspan font-family="'STIX Two Text','Times New Roman',serif" baseline-shift="sub" font-size="8" font-style="italic">k</tspan>) 相交的环路均因行列冲突被剔除，
+  </text>
+  <text x="528" y="327" text-anchor="middle" font-family="'Songti SC','STSong','SimSun',serif" font-size="11.5" fill="#111111">
+    剩余置换展开为仅含不接触环路的主子式 <tspan font-family="'STIX Two Text','Times New Roman',serif" font-style="italic">Δ</tspan><tspan font-family="'STIX Two Text','Times New Roman',serif" baseline-shift="sub" font-size="8.5" font-style="italic">k</tspan>。
+  </text>
+</svg>

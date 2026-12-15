@@ -1,0 +1,44 @@
+<svg width="640" height="190" viewBox="0 0 640 190" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="tikz-arrow4" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="5.6" orient="auto-start-reverse">
+      <path d="M 0 0.8 L 9.5 4 L 0 7.2 L 2.2 4 z" fill="#111111"/>
+    </marker>
+  </defs>
+
+  <rect width="640" height="190" fill="#ffffff"/>
+
+  <!-- Main chain: x0 -> x1 -> x2 -> x3 -->
+  <line x1="94" y1="104" x2="210" y2="104" stroke="#111111" stroke-width="1.35" marker-end="url(#tikz-arrow4)"/>
+  <line x1="246" y1="104" x2="362" y2="104" stroke="#111111" stroke-width="1.35" marker-end="url(#tikz-arrow4)"/>
+  <line x1="398" y1="104" x2="514" y2="104" stroke="#111111" stroke-width="1.35" marker-end="url(#tikz-arrow4)"/>
+
+  <!-- Bypass arc: x0 -> x3 (upper) -->
+  <path d="M 86 88 C 165 16, 445 16, 524 88" fill="none" stroke="#111111" stroke-width="1.25" marker-end="url(#tikz-arrow4)"/>
+
+  <!-- Feedback arc: x2 -> x1 (lower) -->
+  <path d="M 368 119 C 330 164, 278 164, 240 119" fill="none" stroke="#111111" stroke-width="1.35" marker-end="url(#tikz-arrow4)"/>
+
+  <!-- Edge labels -->
+  <text x="152" y="94" text-anchor="middle" font-family="'STIX Two Text','Times New Roman',serif" font-style="italic" font-size="14" fill="#111111">a</text>
+  <text x="304" y="94" text-anchor="middle" font-family="'STIX Two Text','Times New Roman',serif" font-style="italic" font-size="14" fill="#111111">b</text>
+  <text x="456" y="94" text-anchor="middle" font-family="'STIX Two Text','Times New Roman',serif" font-style="italic" font-size="14" fill="#111111">c</text>
+  <text x="304" y="28" text-anchor="middle" font-family="'STIX Two Text','Times New Roman',serif" font-style="italic" font-size="14" fill="#111111">d</text>
+  <text x="304" y="168" text-anchor="middle" font-family="'STIX Two Text','Times New Roman',serif" font-style="italic" font-size="14" fill="#111111">f</text>
+
+  <!-- Nodes -->
+  <circle cx="76" cy="104" r="18" fill="#ffffff" stroke="#111111" stroke-width="1.3"/>
+  <circle cx="76" cy="104" r="14.5" fill="none" stroke="#111111" stroke-width="0.8"/>
+  <text x="76" y="108" text-anchor="middle" font-family="'STIX Two Text','Times New Roman',serif" font-style="italic" font-size="14" fill="#111111">x<tspan baseline-shift="sub" font-size="9.5" font-style="normal">0</tspan></text>
+  <text x="76" y="138" text-anchor="middle" font-family="'STIX Two Text','Times New Roman',serif" font-size="12" fill="#333333">(<tspan font-style="italic">R</tspan>)</text>
+
+  <circle cx="228" cy="104" r="17" fill="#ffffff" stroke="#111111" stroke-width="1.3"/>
+  <text x="228" y="108" text-anchor="middle" font-family="'STIX Two Text','Times New Roman',serif" font-style="italic" font-size="14" fill="#111111">x<tspan baseline-shift="sub" font-size="9.5" font-style="normal">1</tspan></text>
+
+  <circle cx="380" cy="104" r="17" fill="#ffffff" stroke="#111111" stroke-width="1.3"/>
+  <text x="380" y="108" text-anchor="middle" font-family="'STIX Two Text','Times New Roman',serif" font-style="italic" font-size="14" fill="#111111">x<tspan baseline-shift="sub" font-size="9.5" font-style="normal">2</tspan></text>
+
+  <circle cx="532" cy="104" r="18" fill="#ffffff" stroke="#111111" stroke-width="1.3"/>
+  <circle cx="532" cy="104" r="14.5" fill="none" stroke="#111111" stroke-width="0.8"/>
+  <text x="532" y="108" text-anchor="middle" font-family="'STIX Two Text','Times New Roman',serif" font-style="italic" font-size="14" fill="#111111">x<tspan baseline-shift="sub" font-size="9.5" font-style="normal">3</tspan></text>
+  <text x="532" y="138" text-anchor="middle" font-family="'STIX Two Text','Times New Roman',serif" font-size="12" fill="#333333">(<tspan font-style="italic">C</tspan>)</text>
+</svg>
